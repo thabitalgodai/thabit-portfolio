@@ -118,6 +118,11 @@ function lightbox(urls, start) {
   document.body.append(bg); document.body.classList.add('lock'); addEventListener('keydown', key); show();
 }
 
+function aboutBlk(a) {
+  const body = para(a.description); body.classList.add('clamp');
+  const btn = h('button', { class: 'sec-arrow', type: 'button', 'aria-expanded': 'false', onclick: () => { const o = body.classList.toggle('clamp'); btn.setAttribute('aria-expanded', String(!o)); btn.classList.toggle('open', !o); } }, h('span', null, bi({ ar: 'لمحة عن هذا التطبيق', en: 'About this app' })), icon('i-arrow-right', 'flip-rtl'));
+  return h('section', { class: 'blk' }, btn, body);
+}
 const para = (v) => h('div', { class: 'prose-lite' }, ...['ar', 'en'].map((l) => h('div', { class: 'l-' + l, lang: l }, String((v && v[l]) || '').split(/\n{2,}/).filter(Boolean).map((t) => h('p', null, t)))));
 const infoRow = (k, v) => v ? h('li', null, h('span', { class: 'k' }, bi(k)), h('span', { class: 'v' }, v)) : null;
 
@@ -148,18 +153,19 @@ export async function project(main) {
 
   /* header */
   const apk = httpsUrl(a.apkUrl || '');
-  const statRating = h('div', { class: 'stat' }, h('b', null, '—'), h('small', null, bi({ ar: 'التقييم', en: 'Rating' })));
-  const statReviews = h('div', { class: 'stat' }, h('b', null, '—'), h('small', null, bi({ ar: 'تقييمات', en: 'Reviews' })));
-  const stats = h('div', { class: 'stats' }, statRating, statReviews,
-    a.sizeMB ? h('div', { class: 'stat' }, h('b', null, a.sizeMB + ' MB'), h('small', null, bi({ ar: 'الحجم', en: 'Size' }))) : null,
+  const statRating = h('div', { class: 'stat' }, h('b', null, icon('i-star', 'star on'), '—'), h('small', null, bi({ ar: 'تقييمات', en: 'reviews' })));
+  const statReviews = h('div', { class: 'stat' });
+  const stats = h('div', { class: 'stats' }, statRating,
+    a.sizeMB ? h('div', { class: 'stat' }, h('b', null, icon('i-download')), h('small', { class: 'ltr' }, a.sizeMB + ' MB')) : null,
+    a.minAndroid ? h('div', { class: 'stat' }, h('b', { class: 'ltr' }, a.minAndroid + '+'), h('small', null, 'Android')) : null,
     a.version ? h('div', { class: 'stat' }, h('b', { class: 'ltr' }, a.version), h('small', null, bi({ ar: 'الإصدار', en: 'Version' }))) : null,
-    a.minAndroid ? h('div', { class: 'stat' }, h('b', { class: 'ltr' }, 'Android ' + a.minAndroid + '+'), h('small', null, bi({ ar: 'يتطلب', en: 'Requires' }))) : null);
+    a.stage && STAGES[a.stage] ? h('div', { class: 'stat' }, h('b', null, icon(STAGES[a.stage].icon)), h('small', null, bi(STAGES[a.stage]))) : null);
   const install = apk
     ? h('a', { class: 'btn btn-primary install', href: apk, rel: 'noopener noreferrer', target: '_blank' }, icon('i-download'), bi({ ar: 'تحميل APK', en: 'Download APK' }))
     : h('button', { class: 'btn btn-primary install', type: 'button', disabled: true }, icon('i-download'), bi({ ar: 'التحميل غير متاح بعد', en: 'Download not available yet' }));
   const head = h('header', { class: 'app-head' }, iconBox(a, 'lg'), h('div', { class: 'app-head-main' }, h('h1', null, bi(a.name)),
     h('div', { class: 'dev' }, bi(a.developer || { ar: 'ثابت الذعمري', en: 'Thabit Alzamari' })),
-    h('div', { class: 'app-meta' }, h('span', { class: 'chip' }, bi((cats && cats[a.categoryId]) || a.categoryId || '')), a.stage && STAGES[a.stage] ? h('span', { class: 'status ' + a.stage }, icon(STAGES[a.stage].icon), bi(STAGES[a.stage])) : null)));
+    h('div', { class: 'sub-line' }, bi((cats && cats[a.categoryId]) || a.categoryId || ''), a.stage && STAGES[a.stage] ? [' \u00b7 ', bi(STAGES[a.stage])] : null)));
 
   /* screenshots */
   const shotUrls = (a.screenshots || []).map((s) => httpsUrl(typeof s === 'string' ? s : s.url)).filter(Boolean);
@@ -184,7 +190,7 @@ export async function project(main) {
 
   const reviewsBlk = h('section', { class: 'blk', id: 'reviews' }); 
   holder.append(bar, h('div', { class: 'wrap app-page' }, head, stats, install, shotsPanel,
-    h('section', { class: 'blk' }, h('h2', null, bi({ ar: 'عن التطبيق', en: 'About this app' })), para(a.description)), feats, wn, reviewsBlk, hist, info, links));
+    aboutBlk(a), feats, wn, reviewsBlk, hist, info, links));
   reviews(reviewsBlk, a, statRating, statReviews);
 }
 
@@ -203,8 +209,7 @@ function reviews(box, a, statRating, statReviews) {
     clear(summary);
     if (loadFailed) { summary.append(h('div', { class: 'status-line warn' }, icon('i-triangle-alert'), bi({ ar: 'تعذّر تحميل التقييمات الآن. باقي الصفحة يعمل بشكل طبيعي.', en: 'Could not load reviews right now. The rest of the page works normally.' })), h('button', { class: 'btn btn-ghost btn-sm', type: 'button', onclick: load }, bi({ ar: 'إعادة المحاولة', en: 'Retry' }))); return; }
     const s = summarize(list || []);
-    clear(statRating).append(h('b', null, s.count ? fmtAvg(s.avg) : '—'), h('small', null, bi({ ar: 'التقييم', en: 'Rating' })));
-    clear(statReviews).append(h('b', null, String(s.count)), h('small', null, bi({ ar: 'تقييمات', en: 'Reviews' })));
+    clear(statRating).append(h('b', null, icon('i-star', 'star on'), s.count ? fmtAvg(s.avg) : '—'), h('small', null, bi({ ar: `${s.count} تقييم`, en: `${s.count} review${s.count === 1 ? '' : 's'}` })));
     const big = h('div', { class: 'big-rate' }, h('div', { class: 'num' }, s.count ? fmtAvg(s.avg) : '—'), stars(s.avg), h('small', null, bi({ ar: `${s.count} تقييم`, en: `${s.count} rating${s.count === 1 ? '' : 's'}` })));
     const bars = h('div', { class: 'bars' }, [5, 4, 3, 2, 1].map((n) => { const pct = s.count ? Math.round((s.dist[n] / s.count) * 100) : 0; const fill = el('i'); fill.style.width = pct + '%'; return h('div', { class: 'bar-row' }, h('span', { class: 'bar-n' }, String(n)), h('span', { class: 'bar-track' }, fill), h('span', { class: 'bar-c' }, String(s.dist[n]))); }));
     summary.append(big, bars);
