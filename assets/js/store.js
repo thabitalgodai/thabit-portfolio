@@ -128,12 +128,13 @@ const infoRow = (k, v) => v ? h('li', null, h('span', { class: 'k' }, bi(k)), h(
 
 export async function project(main) {
   const holder = h('div', null, loadingBox()); main.append(holder);
-  const id = new URLSearchParams(location.search).get('id');
+  const id = document.body.dataset.appId || new URLSearchParams(location.search).get('id');
   let D; try { D = await loadJSON('data/apps.json'); } catch (e) { clear(holder).append(h('div', { class: 'wrap section' }, h('div', { class: 'err-box', role: 'alert' }, bi(U.loadError)))); return; }
   const a = (D.apps || []).find((x) => x.id === id); const cats = D.categories || {};
   clear(holder);
   if (!a) { holder.append(h('section', { class: 'section' }, h('div', { class: 'wrap' }, emptyBox({ ar: 'التطبيق غير موجود', en: 'App not found' }, { ar: 'ربما حُذف أو أُخفي.', en: 'It may have been removed or hidden.' }, 'i-search'), h('p', null, h('a', { class: 'btn btn-primary', href: ROOT + 'projects/' }, bi({ ar: 'كل المشاريع', en: 'All projects' })))))); return; }
-  const pageUrl = location.origin + location.pathname + '?id=' + encodeURIComponent(a.id);
+  const pageUrl = document.body.dataset.appId ? location.origin + location.pathname : location.origin + location.pathname + '?id=' + encodeURIComponent(a.id);
+  if (!document.body.dataset.appId) { const cl = document.querySelector('link[rel=canonical]'); if (cl) cl.href = new URL(ROOT + 'projects/' + a.id + '/', location.href).href; }
   const setTitle = () => { document.title = tx(a.name) + ' | THABIT ALZAMARI'; }; setTitle(); onLang(setTitle);
 
   /* top app bar: back + dropdown menu (share) */

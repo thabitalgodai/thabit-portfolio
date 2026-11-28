@@ -10,3 +10,7 @@
   d.setAttribute('data-theme', eff); d.setAttribute('data-theme-pref', theme);
   d.classList.add('js');
 })();
+
+/* PWA: keep the install prompt event until the layout is ready */
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__pwaPrompt = e; window.dispatchEvent(new Event('pwa-ready')); });
+window.addEventListener('appinstalled', function () { window.__pwaPrompt = null; window.dispatchEvent(new Event('pwa-ready')); });

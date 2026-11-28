@@ -2,6 +2,9 @@ import { h, bi, loadJSON, errorBox, getLang, onLang, tx } from './core.js';
 import { buildLayout, reveal } from './layout.js';
 import * as pages from './pages.js';
 
+/* PWA service worker (registered first, so a slow data load never blocks it) */
+if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register(document.body.dataset.root + 'sw.js').catch(() => {});
+
 const page = document.body.dataset.page;
 const site = await buildLayout(page);
 const main = document.getElementById('main');
@@ -15,3 +18,4 @@ const b = document.body.dataset;
 const meta = document.querySelector('meta[name=description]');
 const paint = (l) => { if (!b.dyn) document.title = b['title' + (l === 'ar' ? 'Ar' : 'En')]; if (meta) meta.content = b['desc' + (l === 'ar' ? 'Ar' : 'En')]; };
 paint(getLang()); onLang(paint);
+

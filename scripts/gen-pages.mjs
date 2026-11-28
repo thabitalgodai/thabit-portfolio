@@ -28,9 +28,68 @@ const PAGES = [
   { id: 'faq', dir: 'faq/', ar: ['الأسئلة الشائعة', 'أجوبة عن الخصوصية والأدوات والمشاريع.'], en: ['FAQ', 'Answers about privacy, tools and projects.'] },
   { id: 'notfound', file: '404.html', ar: ['الصفحة غير موجودة', 'الصفحة المطلوبة غير موجودة.'], en: ['Page not found', 'The requested page does not exist.'], noindex: true },
 ];
-const CSP = "default-src 'self'; script-src 'self' https://*.firebaseio.com https://apis.google.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self'; img-src 'self' data: blob: https://i.ibb.co https://*.ibb.co https://*.googleusercontent.com; font-src 'self'; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://*.googleapis.com https://www.google.com; frame-src 'self' https://thabit-portfolio.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests";
+const rj = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
+const appsData = rj('data/apps.json'), articlesData = rj('data/articles.json'), faqData = rj('data/faq.json'), skillsData = rj('data/skills.json'), resumeData = rj('data/resume.json');
+const RESERVED = new Set(['project']);
+const APPS = (appsData.apps || []).filter((a) => a.status === 'published' && !RESERVED.has(a.id));
+for (const a of APPS) {
+  PAGES.push({ id: 'project', dir: `projects/${a.id}/`, appId: a.id, app: a, dyn: true,
+    ar: [`${a.name.ar}`, a.short.ar], en: [`${a.name.en}`, a.short.en] });
+}
+const CSP = "default-src 'self'; script-src 'self' https://*.firebaseio.com https://apis.google.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self'; img-src 'self' data: blob: https://i.ibb.co https://*.ibb.co https://*.googleusercontent.com; font-src 'self'; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://*.googleapis.com https://www.google.com; frame-src 'self' https://*.firebaseio.com https://thabit-portfolio.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests";
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const sfx = site.seo.titleSuffix;
+const catName = (id) => (appsData.categories[id] || { ar: id, en: id });
+const NAVP = [['', 'الرئيسية', 'Home'], ['about/', 'من أنا', 'About'], ['projects/', 'المشاريع', 'Projects'], ['skills/', 'المهارات', 'Skills'], ['blog/', 'المدونة', 'Blog'], ['tools/', 'أدوات المطوّر', 'Developer tools'], ['resume/', 'السيرة الذاتية', 'Resume'], ['contact/', 'التواصل', 'Contact'], ['snippets/', 'مقتطفات برمجية', 'Code snippets'], ['resources/', 'الموارد', 'Resources'], ['changelog/', 'سجل التحديثات', 'Changelog'], ['faq/', 'الأسئلة الشائعة', 'FAQ']];
+const paras = (t) => String(t || '').split(/\n{2,}/).filter(Boolean).map((x) => `<p>${esc(x)}</p>`).join('');
+const bil = (ar, en, tag = 'p') => `<${tag} lang="ar" dir="rtl">${esc(ar)}</${tag}><${tag} lang="en" dir="ltr">${esc(en)}</${tag}>`;
+/* Static, crawlable copy of each page. The script replaces it on load, so it never shows twice. */
+function prerender(p, root) {
+  const nav = `<nav aria-label="Site"><ul>${NAVP.map(([d, a, e]) => `<li><a href="${root}${d}">${esc(a)} / ${esc(e)}</a></li>`).join('')}</ul></nav>`;
+  let body = '';
+  const appList = () => `<ul>${APPS.map((a) => `<li><a href="${root}projects/${a.id}/">${esc(a.name.ar)} / ${esc(a.name.en)}</a>: ${esc(a.short.ar)} ${esc(a.short.en)}</li>`).join('')}</ul>`;
+  if (p.app) {
+    const a = p.app;
+    body = `<h1>${esc(a.name.ar)} | ${esc(a.name.en)}</h1>${bil(a.short.ar, a.short.en)}<p lang="ar" dir="rtl">${esc(catName(a.categoryId).ar)}</p><p lang="en" dir="ltr">${esc(catName(a.categoryId).en)}</p>`
+      + `<h2>عن التطبيق</h2><div lang="ar" dir="rtl">${paras(a.description.ar)}</div><h2 lang="en" dir="ltr">About</h2><div lang="en" dir="ltr">${paras(a.description.en)}</div>`
+      + (a.features ? `<h2>المميزات / Features</h2><ul>${a.features.ar.map((f, i) => `<li>${esc(f)} / ${esc((a.features.en || [])[i] || '')}</li>`).join('')}</ul>` : '')
+      + (a.tech && a.tech.length ? `<p>${esc(a.tech.join(', '))}</p>` : '')
+      + `<p>${esc(a.developer.ar)} / ${esc(a.developer.en)}</p><p><a href="${root}projects/">كل المشاريع / All projects</a></p>`;
+  } else if (p.id === 'home') {
+    body = `<h1>${esc(site.name.ar)} | ${esc(site.name.en)}</h1>${bil(site.tagline.ar, site.tagline.en)}${bil(site.description.ar, site.description.en)}<h2>المشاريع / Projects</h2>${appList()}`;
+  } else if (p.id === 'projects') {
+    body = `<h1>${esc(p.ar[0])} | ${esc(p.en[0])}</h1>${bil(p.ar[1], p.en[1])}${appList()}`;
+  } else if (p.id === 'skills') {
+    body = `<h1>${esc(p.ar[0])} | ${esc(p.en[0])}</h1>${bil(p.ar[1], p.en[1])}<ul>${skillsData.skills.map((k) => `<li>${esc(k.name)}: ${esc(k.desc.ar)} ${esc(k.desc.en)}</li>`).join('')}</ul>`;
+  } else if (p.id === 'faq') {
+    body = `<h1>${esc(p.ar[0])} | ${esc(p.en[0])}</h1>` + faqData.faq.map((f) => `<h2 lang="ar" dir="rtl">${esc(f.q.ar)}</h2><p lang="ar" dir="rtl">${esc(f.a.ar)}</p><h2 lang="en" dir="ltr">${esc(f.q.en)}</h2><p lang="en" dir="ltr">${esc(f.a.en)}</p>`).join('');
+  } else if (p.id === 'resume') {
+    body = `<h1>${esc(resumeData.fullName.ar)} | ${esc(resumeData.fullName.en)}</h1>${bil(resumeData.field.ar, resumeData.field.en)}${bil(resumeData.location.ar, resumeData.location.en)}` + (resumeData.education || []).map((e) => `<p>${esc(e.title.ar)}: ${esc(e.detail.ar)} (${esc(e.period.ar)})</p><p lang="en" dir="ltr">${esc(e.title.en)}: ${esc(e.detail.en)} (${esc(e.period.en)})</p>`).join('');
+  } else if (p.id === 'blog') {
+    body = `<h1>${esc(p.ar[0])} | ${esc(p.en[0])}</h1>${bil(p.ar[1], p.en[1])}<ul>${articlesData.articles.filter((x) => !x.sample).map((x) => `<li><a href="${root}blog/article/?id=${x.id}">${esc(x.title.ar)} / ${esc(x.title.en)}</a></li>`).join('')}</ul>`;
+  } else if (p.id === 'contact') {
+    body = `<h1>${esc(p.ar[0])} | ${esc(p.en[0])}</h1>${bil(p.ar[1], p.en[1])}<ul>${site.links.map((l) => `<li><a href="${l.url}" rel="noopener">${esc(l.label.ar)} / ${esc(l.label.en)}</a></li>`).join('')}</ul>`;
+  } else {
+    body = `<h1>${esc(p.ar[0])} | ${esc(p.en[0])}</h1>${bil(p.ar[1], p.en[1])}`;
+  }
+  return `<div class="wrap section prerender">${body}${nav}<noscript><p>هذا الموقع يحتاج إلى JavaScript ليعمل بالكامل. / This site needs JavaScript to work fully.</p></noscript></div>`;
+}
+const SOCIAL = site.links.filter((l) => /github|linkedin/.test(l.id)).map((l) => l.url);
+const PERSON = { '@type': 'Person', '@id': BASE + '#person', name: site.name.en, alternateName: [site.name.ar, 'Thabit Alzomri', 'ثابت الذعمري'], jobTitle: 'Android Developer', url: BASE, image: BASE + 'assets/icons/icon-512.png', sameAs: SOCIAL, address: { '@type': 'PostalAddress', addressCountry: 'YE' }, knowsAbout: ['Android', 'Java', 'Python', 'JavaScript', 'HTML', 'CSS', 'XML'] };
+function jsonld(p, url) {
+  const g = [];
+  if (p.id === 'home') { g.push({ '@type': 'WebSite', '@id': BASE + '#website', url: BASE, name: site.brand, alternateName: [site.name.ar, sfx.en], inLanguage: ['ar', 'en'], publisher: { '@id': BASE + '#person' } }); g.push(PERSON); }
+  else if (p.id === 'about') g.push({ '@type': 'ProfilePage', url, mainEntity: PERSON });
+  else if (p.app) {
+    const a = p.app; const android = a.categoryId === 'android';
+    g.push({ '@type': android ? 'MobileApplication' : 'SoftwareApplication', name: a.name.en, alternateName: a.name.ar, description: a.short.en, url, inLanguage: ['ar', 'en'], applicationCategory: android ? 'UtilitiesApplication' : 'DeveloperApplication', ...(android ? { operatingSystem: 'Android' } : {}), author: { '@id': BASE + '#person' } });
+    g.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: BASE }, { '@type': 'ListItem', position: 2, name: 'Projects', item: BASE + 'projects/' }, { '@type': 'ListItem', position: 3, name: a.name.en, item: url }] });
+    g.push(PERSON);
+  } else if (p.id === 'faq') g.push({ '@type': 'FAQPage', mainEntity: faqData.faq.map((f) => ({ '@type': 'Question', name: f.q.en, acceptedAnswer: { '@type': 'Answer', text: f.a.en } })) });
+  else if (p.dir && !p.dyn) g.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: BASE }, { '@type': 'ListItem', position: 2, name: p.en[0], item: url }] });
+  if (!g.length) return '';
+  return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': g }).replace(/</g, '\\u003c')}</script>`;
+}
 
 for (const p of PAGES) {
   const depth = p.file ? 0 : p.dir.split('/').filter(Boolean).length;
@@ -38,7 +97,7 @@ for (const p of PAGES) {
   const url = BASE + (p.dir || '');
   const titleAr = p.id === 'home' ? sfx.ar : `${p.ar[0]} | ${sfx.ar}`;
   const titleEn = p.id === 'home' ? sfx.en : `${p.en[0]} | ${sfx.en}`;
-  const ld = (p.id === 'home' || p.id === 'about') ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: site.name.en, alternateName: site.name.ar, jobTitle: 'Android Developer', url: BASE, sameAs: site.links.filter((l) => /github|linkedin/.test(l.id)).map((l) => l.url), address: { '@type': 'PostalAddress', addressCountry: 'YE' }, knowsAbout: ['Android', 'Java', 'Python', 'JavaScript', 'HTML', 'CSS', 'XML'] })}</script>` : '';
+  const ld = jsonld(p, p.file ? BASE : url);
   const html = `<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -55,20 +114,29 @@ for (const p of PAGES) {
 <meta name="robots" content="${p.noindex ? 'noindex' : 'index, follow'}">
 <link rel="canonical" href="${p.file ? BASE : url}">
 <link rel="icon" href="${root}assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${root}assets/icons/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="${root}assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="${root}manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ثابت الذعمري">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+${site.seo.googleSiteVerification ? `<meta name="google-site-verification" content="${esc(site.seo.googleSiteVerification)}">` : ''}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(site.brand)}">
 <meta property="og:title" content="${esc(titleEn)}">
 <meta property="og:description" content="${esc(p.en[1])}">
 <meta property="og:url" content="${p.file ? BASE : url}">
 <meta property="og:image" content="${BASE}assets/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(site.brand)}">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(titleEn)}">
 <meta name="twitter:description" content="${esc(p.en[1])}">
 <meta name="twitter:image" content="${BASE}assets/images/og-image.png">
-<link rel="alternate" hreflang="ar" href="${p.file ? BASE : url}">
-<link rel="alternate" hreflang="en" href="${p.file ? BASE : url}">
 <link rel="preload" href="${root}assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}assets/css/fonts.css">
 <link rel="stylesheet" href="${root}assets/css/main.css">
@@ -76,9 +144,9 @@ for (const p of PAGES) {
 <script src="${root}assets/js/boot.js"></script>
 ${ld}
 </head>
-<body data-page="${p.id}" data-root="${root}" data-title-ar="${esc(titleAr)}" data-title-en="${esc(titleEn)}" data-desc-ar="${esc(p.ar[1])}" data-desc-en="${esc(p.en[1])}"${p.dyn ? ' data-dyn="1"' : ''}>
+<body data-page="${p.id}"${p.appId ? ` data-app-id="${p.appId}"` : ''} data-root="${root}" data-title-ar="${esc(titleAr)}" data-title-en="${esc(titleEn)}" data-desc-ar="${esc(p.ar[1])}" data-desc-en="${esc(p.en[1])}"${p.dyn ? ' data-dyn="1"' : ''}>
 <main id="main" tabindex="-1">
-<noscript><div class="wrap section"><p>هذا الموقع يحتاج إلى JavaScript ليعمل. / This site needs JavaScript to work.</p></div></noscript>
+${prerender(p, root)}
 </main>
 ${p.qr ? `<script src="${root}assets/vendor/qrcode-generator.js"></script>\n` : ''}<script type="module" src="${root}assets/js/app.js"></script>
 </body>
@@ -89,10 +157,9 @@ ${p.qr ? `<script src="${root}assets/vendor/qrcode-generator.js"></script>\n` : 
 }
 
 /* sitemap */
-const urls = PAGES.filter((p) => !p.noindex && p.id !== 'project' && p.id !== 'article' && p.id !== 'tool').map((p) => BASE + p.dir);
+const urls = PAGES.filter((p) => !p.noindex && (p.appId || (p.id !== 'project' && p.id !== 'article' && p.id !== 'tool'))).map((p) => BASE + p.dir);
 const ids = (file, re) => [...fs.readFileSync(path.join(ROOT, file), 'utf8').matchAll(re)].map((m) => m[1]);
-ids('data/apps.json', /"id": "([a-z0-9-]+)",\n\s+"name"/g).forEach((i) => urls.push(`${BASE}projects/project/?id=${i}`));
-ids('data/articles.json', /"id": "([a-z0-9-]+)"/g).forEach((i) => urls.push(`${BASE}blog/article/?id=${i}`));
+articlesData.articles.filter((x) => !x.sample).forEach((x) => urls.push(`${BASE}blog/article/?id=${x.id}`));
 ids('assets/js/tools.js', /\{ id: '([a-z0-9-]+)', cat:/g).forEach((i) => urls.push(`${BASE}tools/tool/?id=${i}`));
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u.replace(/&/g, '&amp;')}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);

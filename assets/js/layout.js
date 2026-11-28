@@ -86,6 +86,14 @@ export async function buildLayout(pageId) {
   bindAttr(toTop, 'aria-label', { ar: 'العودة للأعلى', en: 'Back to top' });
   addEventListener('scroll', () => toTop.classList.toggle('show', scrollY > 700), { passive: true });
 
+  /* install-as-app button (shown only when the browser allows installation) */
+  const mkInstall = (cls) => { const b = h('button', { class: cls, type: 'button', hidden: true, onclick: async () => { const ev = window.__pwaPrompt; if (!ev) return; ev.prompt(); try { await ev.userChoice; } catch (e) {} window.__pwaPrompt = null; syncInstall(); } }, icon('i-download'), bi({ ar: 'تثبيت كتطبيق', en: 'Install as app' })); return b; };
+  const installBtns = [mkInstall('btn btn-ghost install-btn'), mkInstall('d-link install-btn')];
+  const syncInstall = () => installBtns.forEach((b) => { b.hidden = !window.__pwaPrompt; });
+  addEventListener('pwa-ready', syncInstall); syncInstall();
+  drawer.querySelector('.drawer-panel').append(installBtns[1]);
+  footer.querySelector('.foot-bottom').append(installBtns[0]);
+
   const skip = h('a', { class: 'skip', href: '#main' }, bi({ ar: 'تخطي إلى المحتوى', en: 'Skip to content' }));
   document.body.prepend(skip, header, drawer);
   document.body.append(footer, toTop);

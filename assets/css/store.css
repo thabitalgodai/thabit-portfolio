@@ -127,3 +127,9 @@ body.lock{overflow:hidden}
 .sec-arrow.open .icon{transform:rotate(90deg)}
 .prose-lite.clamp{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 @media(min-width:48rem){.gal-item{height:22rem}.app-page{max-width:60rem}}
+
+/* install-as-app button (hidden until the browser offers installation) */
+.install-btn[hidden]{display:none!important}
+.drawer button.d-link{display:flex;align-items:center;gap:.7rem;padding:.8rem .9rem;border-radius:12px;color:var(--accent-text);background:none;border:1px dashed var(--border-strong);font:inherit;font-weight:600;cursor:pointer;margin-top:.6rem;width:100%}
+.site-footer .install-btn.btn{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.28);padding:.45rem .9rem;font-size:.88rem}
+.site-footer .install-btn.btn .icon{width:1.1em;height:1.1em}
