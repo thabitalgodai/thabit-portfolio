@@ -71,9 +71,8 @@ export async function buildLayout(pageId) {
 
   /* ---- footer ---- */
   const email = site.contact.email;
-  const socials = h('ul', { class: 'social' }, site.links.map((l) => h('li', null, externalLink(l.url, icon(l.icon), h('span', { class: 'sr-only' }, bi(l.label))))));
-  socials.querySelectorAll('a').forEach((a, i) => bindAttr(a, 'aria-label', site.links[i].label));
-  socials.append(h('li', null, h('a', { href: 'mailto:' + email }, icon('i-mail'), h('span', { class: 'sr-only' }, 'Email'))));
+  const socials = h('ul', { class: 'social social-row' }, site.links.map((l) => h('li', null, externalLink(l.url, icon(l.icon), h('span', { class: 'soc-label' }, bi(l.label))))));
+  socials.append(h('li', null, h('a', { href: 'mailto:' + email }, icon('i-mail'), h('span', { class: 'soc-label' }, bi({ ar: 'البريد', en: 'Email' })))));
   const footer = h('footer', { class: 'site-footer' }, h('div', { class: 'wrap' },
     h('div', { class: 'foot-grid' },
       h('div', null, h('a', { class: 'brand', href: ROOT }, logoMark(), h('span', { class: 'brand-name' }, site.brand)),

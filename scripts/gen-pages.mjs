@@ -28,7 +28,7 @@ const PAGES = [
   { id: 'faq', dir: 'faq/', ar: ['الأسئلة الشائعة', 'أجوبة عن الخصوصية والأدوات والمشاريع.'], en: ['FAQ', 'Answers about privacy, tools and projects.'] },
   { id: 'notfound', file: '404.html', ar: ['الصفحة غير موجودة', 'الصفحة المطلوبة غير موجودة.'], en: ['Page not found', 'The requested page does not exist.'], noindex: true },
 ];
-const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests";
+const CSP = "default-src 'self'; script-src 'self' https://*.firebaseio.com https://apis.google.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self'; img-src 'self' data: blob: https://i.ibb.co https://*.ibb.co https://*.googleusercontent.com; font-src 'self'; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://*.googleapis.com https://www.google.com; frame-src 'self' https://thabit-portfolio.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests";
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const sfx = site.seo.titleSuffix;
 
@@ -72,6 +72,7 @@ for (const p of PAGES) {
 <link rel="preload" href="${root}assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}assets/css/fonts.css">
 <link rel="stylesheet" href="${root}assets/css/main.css">
+<link rel="stylesheet" href="${root}assets/css/store.css">
 <script src="${root}assets/js/boot.js"></script>
 ${ld}
 </head>
@@ -90,7 +91,7 @@ ${p.qr ? `<script src="${root}assets/vendor/qrcode-generator.js"></script>\n` : 
 /* sitemap */
 const urls = PAGES.filter((p) => !p.noindex && p.id !== 'project' && p.id !== 'article' && p.id !== 'tool').map((p) => BASE + p.dir);
 const ids = (file, re) => [...fs.readFileSync(path.join(ROOT, file), 'utf8').matchAll(re)].map((m) => m[1]);
-ids('data/projects.json', /"id": "([a-z0-9-]+)",\n\s+"name"/g).forEach((i) => urls.push(`${BASE}projects/project/?id=${i}`));
+ids('data/apps.json', /"id": "([a-z0-9-]+)",\n\s+"name"/g).forEach((i) => urls.push(`${BASE}projects/project/?id=${i}`));
 ids('data/articles.json', /"id": "([a-z0-9-]+)"/g).forEach((i) => urls.push(`${BASE}blog/article/?id=${i}`));
 ids('assets/js/tools.js', /\{ id: '([a-z0-9-]+)', cat:/g).forEach((i) => urls.push(`${BASE}tools/tool/?id=${i}`));
 const today = new Date().toISOString().slice(0, 10);

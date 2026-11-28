@@ -78,7 +78,8 @@ if (mq) mq.addEventListener?.('change', () => { if (getThemePref() === 'auto') s
 /* ---- data ---- */
 const cache = new Map();
 export function loadJSON(path) {
-  if (!cache.has(path)) cache.set(path, fetch(ROOT + path).then((r) => { if (!r.ok) throw new Error(path + ' ' + r.status); return r.json(); }));
+  /* data/*.json is served from Firebase Realtime Database (db.js) with the bundled file as fallback. */
+  if (!cache.has(path)) cache.set(path, import('./db.js').then((d) => d.loadContent(path)));
   return cache.get(path);
 }
 export function loadText(path) { return fetch(ROOT + path).then((r) => { if (!r.ok) throw new Error(path + ' ' + r.status); return r.text(); }); }

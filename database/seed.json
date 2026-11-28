@@ -1,0 +1,1081 @@
+{
+ "meta": {
+  "seeded": true,
+  "schemaVersion": 1,
+  "note": "Created by the portfolio v2 upgrade. Safe to edit in the console or the future admin panel."
+ },
+ "site_settings": {
+  "name": {
+   "ar": "ثابت الذعمري",
+   "en": "THABIT ALZAMARI"
+  },
+  "brand": "THABIT ALZAMARI",
+  "role": {
+   "ar": "مطوّر تطبيقات Android",
+   "en": "Android Developer"
+  },
+  "location": {
+   "ar": "اليمن",
+   "en": "Yemen"
+  },
+  "tagline": {
+   "ar": "أبني تطبيقات Android وأدوات برمجية، وأتعلّم وأطوّر مشاريعي خطوة بخطوة.",
+   "en": "I build Android apps and developer tools, learning and improving my projects step by step."
+  },
+  "description": {
+   "ar": "الموقع الشخصي للمطوّر ثابت الذعمري: مشاريع Android، مهارات، مدونة تقنية وأدوات مطوّر تعمل داخل المتصفح.",
+   "en": "Personal site of developer Thabit Alzamari: Android projects, skills, a technical blog and in-browser developer tools."
+  },
+  "languages": [
+   "ar",
+   "en"
+  ],
+  "design": {
+   "defaultLanguage": "ar",
+   "defaultTheme": "light",
+   "themes": [
+    "light",
+    "dark",
+    "auto"
+   ]
+  },
+  "seo": {
+   "siteUrl": "https://thabitalgodai.github.io/thabit-portfolio/",
+   "titleSuffix": {
+    "ar": "ثابت الذعمري | مطوّر Android",
+    "en": "Thabit Alzamari | Android Developer"
+   },
+   "keywords": {
+    "ar": "ثابت الذعمري, مطور Android, تطبيقات أندرويد, برمجة, اليمن",
+    "en": "Thabit Alzamari, Android developer, Android apps, programming, Yemen"
+   }
+  }
+ },
+ "contact": {
+  "email": "sabet122x@gmail.com",
+  "links": {
+   "github": {
+    "id": "github",
+    "icon": "b-github",
+    "label": {
+     "ar": "GitHub",
+     "en": "GitHub"
+    },
+    "url": "https://github.com/thabitalgodai",
+    "order": 1,
+    "status": "published"
+   },
+   "telegram": {
+    "id": "telegram",
+    "icon": "b-telegram",
+    "label": {
+     "ar": "تيليجرام",
+     "en": "Telegram"
+    },
+    "url": "https://t.me/thabitdev",
+    "order": 2,
+    "status": "published"
+   },
+   "whatsapp": {
+    "id": "whatsapp",
+    "icon": "b-whatsapp",
+    "label": {
+     "ar": "واتساب",
+     "en": "WhatsApp"
+    },
+    "url": "https://wa.me/967736091318",
+    "order": 3,
+    "status": "published"
+   },
+   "linkedin": {
+    "id": "linkedin",
+    "icon": "b-linkedin",
+    "label": {
+     "ar": "لينكدإن",
+     "en": "LinkedIn"
+    },
+    "url": "https://www.linkedin.com/in/thabit-algodai-32141a235",
+    "order": 4,
+    "status": "published"
+   },
+   "messenger": {
+    "id": "messenger",
+    "icon": "b-messenger",
+    "label": {
+     "ar": "ماسنجر فيسبوك",
+     "en": "Facebook Messenger"
+    },
+    "url": "https://m.me/thabitalgodai",
+    "order": 5,
+    "status": "published"
+   }
+  }
+ },
+ "homepage": {
+  "sections": {
+   "about": true,
+   "apps": true,
+   "skills": true,
+   "articles": true,
+   "tools": true
+  }
+ },
+ "app_categories": {
+  "android": {
+   "ar": "تطبيقات Android",
+   "en": "Android apps"
+  },
+  "tools": {
+   "ar": "أدوات برمجية",
+   "en": "Developer tools"
+  },
+  "web": {
+   "ar": "ويب",
+   "en": "Web"
+  }
+ },
+ "apps": {
+  "hasabati": {
+   "name": {
+    "ar": "حساباتي",
+    "en": "Hasabati"
+   },
+   "short": {
+    "ar": "تطبيق Android محاسبي لإدارة الحسابات والعمليات المالية.",
+    "en": "An Android accounting app for managing accounts and financial operations."
+   },
+   "description": {
+    "ar": "حساباتي تطبيق Android محاسبي لإدارة الحسابات والعمليات المالية، ويشمل وظائف مثل إدارة العملاء والموردين والفواتير والسندات والمخزون والتقارير. المشروع تحت التطوير المستمر وبنسخة تجريبية، وغير منشور على Google Play.\n\nإدارة الحسابات والفواتير والمخزون بالورق أو بأدوات متفرقة تأخذ وقتاً وتسبب أخطاء. توفير تطبيق واحد على الهاتف يجمع العمليات المحاسبية الأساسية للأعمال الصغيرة.",
+    "en": "Hasabati is an Android accounting app for managing accounts and financial operations, with features such as customers and suppliers, invoices, vouchers, inventory and reports. It is under continuous development as a beta and is not published on Google Play.\n\nManaging accounts, invoices and stock on paper or with scattered tools is slow and error-prone. Give small businesses one phone app that covers the core accounting operations."
+   },
+   "categoryId": "android",
+   "stage": "in-progress",
+   "status": "published",
+   "featured": true,
+   "order": 1,
+   "developer": {
+    "ar": "ثابت الذعمري",
+    "en": "Thabit Alzamari"
+   },
+   "iconKey": "i-layers",
+   "features": {
+    "ar": [
+     "إدارة العملاء والموردين",
+     "الفواتير والسندات",
+     "المخزون",
+     "التقارير"
+    ],
+    "en": [
+     "Customers and suppliers",
+     "Invoices and vouchers",
+     "Inventory",
+     "Reports"
+    ]
+   },
+   "tech": [
+    "Java",
+    "Android",
+    "XML",
+    "Firebase"
+   ],
+   "links": [
+    {
+     "label": {
+      "ar": "مستودع ملفات APK على GitHub",
+      "en": "APK repository on GitHub"
+     },
+     "url": "https://github.com/thabitalgodai/appapk",
+     "icon": "b-github"
+    },
+    {
+     "label": {
+      "ar": "لوحة تحكم الإدارة (مستودع)",
+      "en": "Admin panel (repository)"
+     },
+     "url": "https://github.com/thabitalgodai/bok_admin-",
+     "icon": "b-github"
+    }
+   ],
+   "createdAt": "2026-11-28",
+   "updatedAt": "2026-11-28"
+  },
+  "thabiteditor": {
+   "name": {
+    "ar": "ThabitEditor",
+    "en": "ThabitEditor"
+   },
+   "short": {
+    "ar": "محرر أكواد برمجية لنظام Android.",
+    "en": "A code editor for Android."
+   },
+   "description": {
+    "ar": "ThabitEditor مشروع لتطوير محرر أكواد برمجية يعمل على Android وتحرير الأكواد من الهاتف. تُضاف تفاصيل الميزات عند اعتمادها.\n\nتحرير الأكواد على الهاتف يحتاج إلى أدوات مريحة. محرر أكواد برمجية بسيط وعملي لنظام Android.",
+    "en": "ThabitEditor is a project to develop a code editor for Android for editing code on the phone. Feature details will be added once confirmed.\n\nEditing code on a phone needs comfortable tooling. A simple, practical code editor for Android."
+   },
+   "categoryId": "android",
+   "stage": "experimental",
+   "status": "published",
+   "featured": true,
+   "order": 2,
+   "developer": {
+    "ar": "ثابت الذعمري",
+    "en": "Thabit Alzamari"
+   },
+   "iconKey": "i-square-terminal",
+   "tech": [
+    "Android"
+   ],
+   "links": [],
+   "createdAt": "2026-11-28",
+   "updatedAt": "2026-11-28"
+  },
+  "xml-preview-pro": {
+   "name": {
+    "ar": "XML Preview Pro",
+    "en": "XML Preview Pro"
+   },
+   "short": {
+    "ar": "معاينة وتصميم واجهات Android باستخدام XML.",
+    "en": "Preview and design Android interfaces using XML."
+   },
+   "description": {
+    "ar": "XML Preview Pro مشروع لمعاينة وتصميم واجهات Android باستخدام XML. تُضاف تفاصيل الميزات عند اعتمادها.\n\nرؤية نتيجة ملفات XML أثناء تصميم الواجهات تسرّع العمل. معاينة سريعة لواجهات Android المكتوبة بـ XML.",
+    "en": "XML Preview Pro is a project for previewing and designing Android interfaces using XML. Feature details will be added once confirmed.\n\nSeeing the result of XML layouts while designing speeds up the work. Quick preview of Android layouts written in XML."
+   },
+   "categoryId": "tools",
+   "stage": "experimental",
+   "status": "published",
+   "featured": true,
+   "order": 3,
+   "developer": {
+    "ar": "ثابت الذعمري",
+    "en": "Thabit Alzamari"
+   },
+   "iconKey": "i-eye",
+   "tech": [
+    "Android",
+    "XML"
+   ],
+   "links": [],
+   "createdAt": "2026-11-28",
+   "updatedAt": "2026-11-28"
+  },
+  "password-manager": {
+   "name": {
+    "ar": "Password Manager",
+    "en": "Password Manager"
+   },
+   "short": {
+    "ar": "مشروع لإدارة كلمات المرور.",
+    "en": "A project for managing passwords."
+   },
+   "description": {
+    "ar": "Password Manager مشروع لإدارة كلمات المرور. لم تُراجَع بعد طريقة التخزين والتشفير الفعلية، لذلك لا يُوصف المشروع بأنه آمن أو مشفّر بالكامل.\n\nحفظ كلمات المرور وتنظيمها في مكان واحد. إدارة كلمات المرور بشكل منظم.",
+    "en": "Password Manager is a project for managing passwords. Its actual storage and encryption have not been reviewed yet, so it is not described as secure or fully encrypted.\n\nKeeping passwords organised in one place. Organised password management."
+   },
+   "categoryId": "android",
+   "stage": "experimental",
+   "status": "published",
+   "featured": false,
+   "order": 4,
+   "developer": {
+    "ar": "ثابت الذعمري",
+    "en": "Thabit Alzamari"
+   },
+   "iconKey": "i-key-round",
+   "tech": [
+    "Android"
+   ],
+   "links": [],
+   "createdAt": "2026-11-28",
+   "updatedAt": "2026-11-28"
+  },
+  "web": {
+   "name": {
+    "ar": "مشاريع تطوير الويب",
+    "en": "Web Development Projects"
+   },
+   "short": {
+    "ar": "مجموعة من أعمال ومشاريع تطوير المواقع وتطبيقات الويب.",
+    "en": "A collection of website and web app projects."
+   },
+   "description": {
+    "ar": "مجموعة من أعمال ومشاريع تطوير المواقع وتطبيقات الويب، منها صفحات ومواقع منشورة في مستودعاتي على GitHub.\n\nبناء صفحات ويب واضحة وسريعة. تطبيق HTML وCSS وJavaScript في مشاريع حقيقية.",
+    "en": "A collection of website and web app work, with pages and sites published in my GitHub repositories.\n\nBuilding clear, fast web pages. Applying HTML, CSS and JavaScript in real projects."
+   },
+   "categoryId": "web",
+   "stage": "in-progress",
+   "status": "published",
+   "featured": true,
+   "order": 5,
+   "developer": {
+    "ar": "ثابت الذعمري",
+    "en": "Thabit Alzamari"
+   },
+   "iconKey": "i-globe",
+   "tech": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+   ],
+   "links": [
+    {
+     "label": {
+      "ar": "صفحة ويب لاستعارة كتب في الجامعة",
+      "en": "University book-lending web page"
+     },
+     "url": "https://github.com/thabitalgodai/student-library-hub-main",
+     "icon": "b-github"
+    },
+    {
+     "label": {
+      "ar": "مشروع متجر تطبيقات",
+      "en": "App store project"
+     },
+     "url": "https://github.com/thabitalgodai/app_store_new",
+     "icon": "b-github"
+    },
+    {
+     "label": {
+      "ar": "صفحة ويب توضيحية",
+      "en": "Demo web page"
+     },
+     "url": "https://github.com/thabitalgodai/thabit-html-",
+     "icon": "b-github"
+    },
+    {
+     "label": {
+      "ar": "الموقع الشخصي السابق",
+      "en": "Previous personal site"
+     },
+     "url": "https://github.com/thabitalgodai/portfolio",
+     "icon": "b-github"
+    }
+   ],
+   "createdAt": "2026-11-28",
+   "updatedAt": "2026-11-28"
+  }
+ },
+ "skills": {
+  "categories": [
+   {
+    "id": "languages",
+    "icon": "i-braces",
+    "title": {
+     "ar": "لغات البرمجة",
+     "en": "Programming Languages"
+    }
+   },
+   {
+    "id": "mobile",
+    "icon": "i-smartphone",
+    "title": {
+     "ar": "تطوير الموبايل",
+     "en": "Mobile Development"
+    }
+   },
+   {
+    "id": "web",
+    "icon": "i-globe",
+    "title": {
+     "ar": "تطوير الويب",
+     "en": "Web Development"
+    }
+   },
+   {
+    "id": "tools",
+    "icon": "i-wrench",
+    "title": {
+     "ar": "أدوات وتقنيات",
+     "en": "Tools & Technologies"
+    }
+   }
+  ],
+  "skills": [
+   {
+    "id": "java",
+    "name": "Java",
+    "icon": "i-coffee",
+    "category": "languages",
+    "desc": {
+     "ar": "لغة البرمجة التي أبني بها منطق تطبيقات Android.",
+     "en": "The language I use for Android app logic."
+    },
+    "projects": [
+     "hasabati"
+    ]
+   },
+   {
+    "id": "python",
+    "name": "Python",
+    "icon": "b-python",
+    "category": "languages",
+    "desc": {
+     "ar": "للسكربتات والأدوات المساعدة.",
+     "en": "For scripts and helper tools."
+    },
+    "projects": []
+   },
+   {
+    "id": "javascript",
+    "name": "JavaScript",
+    "icon": "b-javascript",
+    "category": "languages",
+    "desc": {
+     "ar": "للتفاعل في الويب وبناء الأدوات.",
+     "en": "For web interactivity and building tools."
+    },
+    "projects": [
+     "web"
+    ]
+   },
+   {
+    "id": "android",
+    "name": "Android Development",
+    "icon": "b-android",
+    "category": "mobile",
+    "desc": {
+     "ar": "تطوير تطبيقات Android كاملة وواجهاتها.",
+     "en": "Building Android apps and their interfaces."
+    },
+    "projects": [
+     "hasabati",
+     "thabiteditor",
+     "xml-preview-pro",
+     "password-manager"
+    ]
+   },
+   {
+    "id": "xml",
+    "name": "XML",
+    "icon": "i-file-code",
+    "category": "mobile",
+    "desc": {
+     "ar": "تصميم واجهات Android وملفات الموارد.",
+     "en": "Designing Android layouts and resource files."
+    },
+    "projects": [
+     "hasabati",
+     "xml-preview-pro"
+    ]
+   },
+   {
+    "id": "html",
+    "name": "HTML",
+    "icon": "b-html5",
+    "category": "web",
+    "desc": {
+     "ar": "بنية صفحات الويب الدلالية.",
+     "en": "Semantic structure for web pages."
+    },
+    "projects": [
+     "web"
+    ]
+   },
+   {
+    "id": "css",
+    "name": "CSS",
+    "icon": "b-css",
+    "category": "web",
+    "desc": {
+     "ar": "تنسيق الصفحات وتصميمها.",
+     "en": "Styling and layout for pages."
+    },
+    "projects": [
+     "web"
+    ]
+   },
+   {
+    "id": "firebase",
+    "name": "Firebase",
+    "icon": "b-firebase",
+    "category": "tools",
+    "desc": {
+     "ar": "مستخدم في مشروع حساباتي كخلفية للبيانات.",
+     "en": "Used as the data backend in the Hasabati project."
+    },
+    "projects": [
+     "hasabati"
+    ]
+   }
+  ]
+ },
+ "resume": {
+  "fullName": {
+   "ar": "ثابت محمد راشد الذعمري",
+   "en": "Thabit Muhammad Rashid Al-Dha'mari"
+  },
+  "field": {
+   "ar": "البرمجة وتطوير التطبيقات",
+   "en": "Programming and application development"
+  },
+  "location": {
+   "ar": "اليمن",
+   "en": "Yemen"
+  },
+  "education": [
+   {
+    "title": {
+     "ar": "جامعة تعز",
+     "en": "Taiz University"
+    },
+    "detail": {
+     "ar": "تقنية المعلومات",
+     "en": "Information Technology"
+    },
+    "period": {
+     "ar": "التخرج: 2023",
+     "en": "Graduated: 2023"
+    }
+   },
+   {
+    "title": {
+     "ar": "مدرسة 26 سبتمبر",
+     "en": "26 September School"
+    },
+    "detail": {
+     "ar": "",
+     "en": ""
+    },
+    "period": {
+     "ar": "",
+     "en": ""
+    }
+   }
+  ],
+  "skills": [
+   "Java",
+   "Python",
+   "JavaScript",
+   "HTML",
+   "CSS",
+   "XML"
+  ],
+  "languages": [
+   {
+    "name": {
+     "ar": "العربية",
+     "en": "Arabic"
+    },
+    "level": {
+     "ar": "",
+     "en": ""
+    }
+   },
+   {
+    "name": {
+     "ar": "الإنجليزية",
+     "en": "English"
+    },
+    "level": {
+     "ar": "متوسط",
+     "en": "Intermediate"
+    }
+   }
+  ]
+ },
+ "faq": {
+  "faq": [
+   {
+    "q": {
+     "ar": "هل أدوات المطوّر ترسل بياناتي إلى خادم؟",
+     "en": "Do the developer tools send my data to a server?"
+    },
+    "a": {
+     "ar": "لا. كل الأدوات تعمل داخل المتصفح فقط، ولا تُرسل المدخلات إلى أي خادم ولا تُخزَّن. الموقع نفسه ثابت بلا قاعدة بيانات.",
+     "en": "No. Every tool runs inside your browser only. Inputs are not sent to any server and are not stored. The site itself is static with no database."
+    }
+   },
+   {
+    "q": {
+     "ar": "هل يستخدم الموقع أدوات تتبع أو تحليلات؟",
+     "en": "Does the site use tracking or analytics?"
+    },
+    "a": {
+     "ar": "لا. لا توجد أدوات تتبع ولا ملفات تعريف ارتباط تحليلية. يُحفظ في المتصفح فقط اختيارك للغة والمظهر.",
+     "en": "No. There are no trackers and no analytics cookies. Only your language and theme choices are saved in your browser."
+    }
+   },
+   {
+    "q": {
+     "ar": "هل تطبيق حساباتي موجود على Google Play؟",
+     "en": "Is the Hasabati app on Google Play?"
+    },
+    "a": {
+     "ar": "لا، المشروع تحت التطوير بنسخة تجريبية وغير منشور على Google Play.",
+     "en": "No. The project is a beta under development and is not published on Google Play."
+    }
+   },
+   {
+    "q": {
+     "ar": "لماذا لا توجد خوارزمية MD5 في أداة التجزئة؟",
+     "en": "Why is MD5 missing from the hash tool?"
+    },
+    "a": {
+     "ar": "واجهة Web Crypto في المتصفحات لا تدعم MD5، وهي أصلاً غير مناسبة للحماية. نوفّر SHA-256 وSHA-384 وSHA-512، ونوفّر SHA-1 للتوافق فقط مع تنبيه واضح.",
+     "en": "The browser Web Crypto API does not support MD5, and MD5 is unsuitable for security anyway. The tool offers SHA-256, SHA-384 and SHA-512, and SHA-1 for compatibility only, with a clear warning."
+    }
+   },
+   {
+    "q": {
+     "ar": "هل التجزئة هي نفسها التشفير؟",
+     "en": "Is hashing the same as encryption?"
+    },
+    "a": {
+     "ar": "لا. التجزئة اتجاه واحد ولا يمكن عكسها، وتُستخدم للتحقق من سلامة البيانات. التشفير ثنائي الاتجاه ويمكن فك تشفيره بمفتاح.",
+     "en": "No. Hashing is one-way and cannot be reversed; it is used to verify integrity. Encryption is two-way and can be decrypted with a key."
+    }
+   },
+   {
+    "q": {
+     "ar": "هل ملعب الأكواد آمن؟",
+     "en": "Is the code playground safe?"
+    },
+    "a": {
+     "ar": "يُنفَّذ الكود داخل iframe بصندوق حماية (sandbox) بلا allow-same-origin، وفي صفحة منفصلة سياسة CSP الخاصة بها تمنع الاتصال بالشبكة. هذا يقلل المخاطر لكنه ليس ضماناً مطلقاً.",
+     "en": "Code runs in a sandboxed iframe without allow-same-origin, inside a separate page whose own CSP blocks network access. This reduces risk but is not an absolute guarantee."
+    }
+   },
+   {
+    "q": {
+     "ar": "كيف أتواصل معك؟",
+     "en": "How can I contact you?"
+    },
+    "a": {
+     "ar": "عبر البريد الإلكتروني أو تيليجرام أو واتساب أو لينكدإن أو ماسنجر. كلها في صفحة التواصل.",
+     "en": "By e-mail, Telegram, WhatsApp, LinkedIn or Messenger. All are on the Contact page."
+    }
+   },
+   {
+    "q": {
+     "ar": "كيف أضيف مشروعاً أو مقالاً؟",
+     "en": "How do I add a project or an article?"
+    },
+    "a": {
+     "ar": "بتعديل ملفات JSON وMarkdown داخل مجلدي data وcontent دون المساس بملفات التصميم. التفاصيل في README.",
+     "en": "By editing the JSON and Markdown files in the data and content folders, without touching design files. Details are in the README."
+    }
+   }
+  ]
+ },
+ "resources": {
+  "categories": [
+   {
+    "id": "android",
+    "title": {
+     "ar": "Android",
+     "en": "Android"
+    }
+   },
+   {
+    "id": "web",
+    "title": {
+     "ar": "الويب",
+     "en": "Web"
+    }
+   },
+   {
+    "id": "security",
+    "title": {
+     "ar": "الأمان وإمكانية الوصول",
+     "en": "Security & Accessibility"
+    }
+   },
+   {
+    "id": "hosting",
+    "title": {
+     "ar": "الاستضافة",
+     "en": "Hosting"
+    }
+   }
+  ],
+  "resources": [
+   {
+    "category": "android",
+    "title": {
+     "ar": "Android Developers",
+     "en": "Android Developers"
+    },
+    "desc": {
+     "ar": "التوثيق الرسمي لتطوير تطبيقات Android.",
+     "en": "The official documentation for Android development."
+    },
+    "url": "https://developer.android.com/"
+   },
+   {
+    "category": "android",
+    "title": {
+     "ar": "توثيق Kotlin",
+     "en": "Kotlin documentation"
+    },
+    "desc": {
+     "ar": "المرجع الرسمي للغة Kotlin.",
+     "en": "The official Kotlin language reference."
+    },
+    "url": "https://kotlinlang.org/docs/home.html"
+   },
+   {
+    "category": "android",
+    "title": {
+     "ar": "توثيق Firebase",
+     "en": "Firebase documentation"
+    },
+    "desc": {
+     "ar": "أدلة خدمات Firebase للتطبيقات.",
+     "en": "Guides for Firebase services in apps."
+    },
+    "url": "https://firebase.google.com/docs"
+   },
+   {
+    "category": "web",
+    "title": {
+     "ar": "MDN Web Docs",
+     "en": "MDN Web Docs"
+    },
+    "desc": {
+     "ar": "مرجع HTML وCSS وJavaScript.",
+     "en": "Reference for HTML, CSS and JavaScript."
+    },
+    "url": "https://developer.mozilla.org/"
+   },
+   {
+    "category": "web",
+    "title": {
+     "ar": "web.dev",
+     "en": "web.dev"
+    },
+    "desc": {
+     "ar": "إرشادات الأداء وأفضل ممارسات الويب.",
+     "en": "Performance guidance and web best practices."
+    },
+    "url": "https://web.dev/"
+   },
+   {
+    "category": "web",
+    "title": {
+     "ar": "توثيق Python",
+     "en": "Python documentation"
+    },
+    "desc": {
+     "ar": "التوثيق الرسمي للغة Python.",
+     "en": "The official Python documentation."
+    },
+    "url": "https://docs.python.org/3/"
+   },
+   {
+    "category": "security",
+    "title": {
+     "ar": "OWASP Cheat Sheet Series",
+     "en": "OWASP Cheat Sheet Series"
+    },
+    "desc": {
+     "ar": "ملخصات عملية لأمان التطبيقات.",
+     "en": "Practical application security cheat sheets."
+    },
+    "url": "https://cheatsheetseries.owasp.org/"
+   },
+   {
+    "category": "security",
+    "title": {
+     "ar": "إرشادات WCAG",
+     "en": "WCAG guidelines"
+    },
+    "desc": {
+     "ar": "معايير إمكانية الوصول إلى الويب.",
+     "en": "Web accessibility standards."
+    },
+    "url": "https://www.w3.org/WAI/standards-guidelines/wcag/"
+   },
+   {
+    "category": "hosting",
+    "title": {
+     "ar": "توثيق GitHub Pages",
+     "en": "GitHub Pages documentation"
+    },
+    "desc": {
+     "ar": "كيفية نشر المواقع الثابتة على GitHub Pages.",
+     "en": "How to publish static sites on GitHub Pages."
+    },
+    "url": "https://docs.github.com/en/pages"
+   }
+  ]
+ },
+ "changelog": {
+  "entries": [
+   {
+    "version": "1.0.0",
+    "date": "2026-11-28",
+    "type": "site",
+    "title": {
+     "ar": "الإصدار الأول من الموقع",
+     "en": "First release of the site"
+    },
+    "items": {
+     "ar": [
+      "صفحات: الرئيسية، من أنا، المشاريع، المهارات، المدونة، الأدوات، السيرة، التواصل، التحديثات، المقتطفات، الموارد، الأسئلة الشائعة",
+      "ثنائي اللغة (العربية افتراضياً) مع RTL وLTR كاملين",
+      "وضع فاتح وداكن وتلقائي",
+      "أدوات مطوّر تعمل داخل المتصفح",
+      "محتوى مُدار بملفات JSON وMarkdown"
+     ],
+     "en": [
+      "Pages: Home, About, Projects, Skills, Blog, Tools, Resume, Contact, Changelog, Snippets, Resources, FAQ",
+      "Bilingual (Arabic default) with full RTL and LTR",
+      "Light, dark and automatic themes",
+      "In-browser developer tools",
+      "Content managed with JSON and Markdown files"
+     ]
+    }
+   }
+  ]
+ },
+ "snippets": {
+  "snippets": [
+   {
+    "id": "java-toast",
+    "lang": "java",
+    "title": {
+     "ar": "إظهار Toast في Android",
+     "en": "Show a Toast in Android"
+    },
+    "desc": {
+     "ar": "رسالة قصيرة للمستخدم من داخل Activity.",
+     "en": "A short message to the user from inside an Activity."
+    },
+    "tags": [
+     "android",
+     "java"
+    ],
+    "code": "Toast.makeText(this, \"Saved\", Toast.LENGTH_SHORT).show();"
+   },
+   {
+    "id": "java-recycler",
+    "lang": "java",
+    "title": {
+     "ar": "تهيئة RecyclerView",
+     "en": "Set up a RecyclerView"
+    },
+    "desc": {
+     "ar": "ربط قائمة بمحوّل ومخطط خطي.",
+     "en": "Attach a list to an adapter and a linear layout manager."
+    },
+    "tags": [
+     "android",
+     "java"
+    ],
+    "code": "RecyclerView list = findViewById(R.id.list);\nlist.setLayoutManager(new LinearLayoutManager(this));\nlist.setAdapter(new MyAdapter(items));"
+   },
+   {
+    "id": "kotlin-extension",
+    "lang": "kotlin",
+    "title": {
+     "ar": "دالة امتداد في Kotlin",
+     "en": "A Kotlin extension function"
+    },
+    "desc": {
+     "ar": "إضافة دالة لنوع موجود دون وراثته.",
+     "en": "Add a function to an existing type without inheriting from it."
+    },
+    "tags": [
+     "kotlin"
+    ],
+    "code": "fun String.isValidEmail(): Boolean =\n    android.util.Patterns.EMAIL_ADDRESS.matcher(this).matches()\n\n// usage\nval ok = \"user@example.com\".isValidEmail()"
+   },
+   {
+    "id": "xml-card",
+    "lang": "xml",
+    "title": {
+     "ar": "بطاقة بسيطة بـ XML",
+     "en": "A simple card in XML"
+    },
+    "desc": {
+     "ar": "عنصر MaterialCardView بحواف مستديرة.",
+     "en": "A MaterialCardView with rounded corners."
+    },
+    "tags": [
+     "android",
+     "xml"
+    ],
+    "code": "<com.google.android.material.card.MaterialCardView\n    android:layout_width=\"match_parent\"\n    android:layout_height=\"wrap_content\"\n    app:cardCornerRadius=\"16dp\"\n    app:cardElevation=\"2dp\">\n\n    <TextView\n        android:layout_width=\"match_parent\"\n        android:layout_height=\"wrap_content\"\n        android:padding=\"16dp\"\n        android:text=\"@string/hello\" />\n</com.google.android.material.card.MaterialCardView>"
+   },
+   {
+    "id": "xml-rtl",
+    "lang": "xml",
+    "title": {
+     "ar": "خصائص start وend بدل left وright",
+     "en": "Use start and end instead of left and right"
+    },
+    "desc": {
+     "ar": "تجعل الواجهة تنعكس تلقائياً في RTL.",
+     "en": "Makes the layout mirror automatically in RTL."
+    },
+    "tags": [
+     "android",
+     "xml",
+     "rtl"
+    ],
+    "code": "<TextView\n    android:layout_width=\"wrap_content\"\n    android:layout_height=\"wrap_content\"\n    android:layout_marginStart=\"16dp\"\n    android:paddingEnd=\"8dp\"\n    android:textAlignment=\"viewStart\" />"
+   },
+   {
+    "id": "python-json",
+    "lang": "python",
+    "title": {
+     "ar": "قراءة ملف JSON في Python",
+     "en": "Read a JSON file in Python"
+    },
+    "desc": {
+     "ar": "فتح ملف بترميز UTF-8 وتحويله إلى قاموس.",
+     "en": "Open a UTF-8 file and load it into a dict."
+    },
+    "tags": [
+     "python",
+     "json"
+    ],
+    "code": "import json\n\nwith open(\"data.json\", encoding=\"utf-8\") as f:\n    data = json.load(f)\n\nprint(data.get(\"name\"))"
+   },
+   {
+    "id": "js-debounce",
+    "lang": "js",
+    "title": {
+     "ar": "دالة debounce في JavaScript",
+     "en": "A debounce function in JavaScript"
+    },
+    "desc": {
+     "ar": "تأخير التنفيذ حتى يتوقف المستخدم عن الكتابة.",
+     "en": "Delay execution until the user stops typing."
+    },
+    "tags": [
+     "javascript"
+    ],
+    "code": "function debounce(fn, wait = 250) {\n  let timer;\n  return (...args) => {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn(...args), wait);\n  };\n}\n\ninput.addEventListener(\"input\", debounce(e => search(e.target.value)));"
+   },
+   {
+    "id": "css-logical",
+    "lang": "css",
+    "title": {
+     "ar": "خصائص CSS المنطقية لدعم RTL",
+     "en": "CSS logical properties for RTL"
+    },
+    "desc": {
+     "ar": "تعمل بنفس الكود في العربية والإنجليزية.",
+     "en": "One code path for both Arabic and English."
+    },
+    "tags": [
+     "css",
+     "rtl"
+    ],
+    "code": ".card {\n  padding-inline: 1rem;\n  margin-inline-start: auto;\n  border-inline-start: 3px solid currentColor;\n  text-align: start;\n}"
+   },
+   {
+    "id": "firebase-read",
+    "lang": "java",
+    "title": {
+     "ar": "قراءة قيمة من Firebase Realtime Database",
+     "en": "Read a value from Firebase Realtime Database"
+    },
+    "desc": {
+     "ar": "مستمع لمرة واحدة. قيّد قواعد القراءة والكتابة دائماً.",
+     "en": "A one-time listener. Always restrict read and write rules."
+    },
+    "tags": [
+     "firebase",
+     "android",
+     "java"
+    ],
+    "code": "DatabaseReference ref = FirebaseDatabase.getInstance().getReference(\"items\");\nref.get().addOnCompleteListener(task -> {\n    if (task.isSuccessful()) {\n        Log.d(\"DB\", String.valueOf(task.getResult().getValue()));\n    }\n});"
+   }
+  ]
+ },
+ "articles": {
+  "categories": {
+   "guides": {
+    "ar": "أدلة",
+    "en": "Guides"
+   },
+   "android": {
+    "ar": "Android",
+    "en": "Android"
+   }
+  },
+  "items": {
+   "how-to-add-an-article": {
+    "sample": true,
+    "category": "guides",
+    "tags": [
+     "markdown",
+     "blog"
+    ],
+    "published": "2026-11-28",
+    "updated": "2026-11-28",
+    "title": {
+     "ar": "نموذج: كيف تضيف مقالاً جديداً إلى المدونة",
+     "en": "Sample: how to add a new article to the blog"
+    },
+    "excerpt": {
+     "ar": "مقال توضيحي يشرح نظام المدونة المبني على ملفات Markdown. احذفه عند نشر أول مقال حقيقي.",
+     "en": "An explanatory article describing the Markdown-based blog system. Delete it when you publish your first real article."
+    },
+    "status": "published",
+    "author": {
+     "ar": "ثابت الذعمري",
+     "en": "Thabit Alzamari"
+    },
+    "keywords": [
+     "markdown",
+     "blog"
+    ]
+   },
+   "rtl-friendly-android-layouts": {
+    "sample": true,
+    "category": "android",
+    "tags": [
+     "android",
+     "xml",
+     "rtl"
+    ],
+    "published": "2026-11-28",
+    "updated": "2026-11-28",
+    "title": {
+     "ar": "نموذج: أساسيات دعم RTL في واجهات Android",
+     "en": "Sample: RTL basics for Android layouts"
+    },
+    "excerpt": {
+     "ar": "نموذج يوضح تنسيق المقالات التقنية مع الأكواد، ويلخص نقاطاً عامة معروفة عن RTL في Android.",
+     "en": "A sample showing how technical articles with code look, summarising well-known general points about RTL in Android."
+    },
+    "status": "published",
+    "author": {
+     "ar": "ثابت الذعمري",
+     "en": "Thabit Alzamari"
+    },
+    "keywords": [
+     "android",
+     "xml",
+     "rtl"
+    ]
+   }
+  }
+ },
+ "article_content": {
+  "how-to-add-an-article": {
+   "ar": "> مقال نموذجي. يشرح نظام المدونة فقط وليس مقالاً منشوراً. احذفه عند إضافة أول مقال حقيقي.\n\nتقرأ المدونة مقالاتها من ملفات Markdown. لا توجد قاعدة بيانات ولا خطوة بناء.\n\n## الخطوة الأولى: اكتب ملف Markdown\n\nأنشئ ملفاً لكل لغة داخل `content/articles/` وسمّه باسم معرّف المقال:\n\n```text\ncontent/articles/my-first-post.ar.md\ncontent/articles/my-first-post.en.md\n```\n\n## الخطوة الثانية: سجّله في articles.json\n\nأضف عنصراً إلى `data/articles.json`:\n\n```json\n{\n  \"id\": \"my-first-post\",\n  \"category\": \"guides\",\n  \"tags\": [\"android\"],\n  \"published\": \"2026-12-01\",\n  \"updated\": \"2026-12-01\",\n  \"title\": { \"ar\": \"عنوان\", \"en\": \"Title\" },\n  \"excerpt\": { \"ar\": \"ملخص\", \"en\": \"Summary\" },\n  \"file\": {\n    \"ar\": \"content/articles/my-first-post.ar.md\",\n    \"en\": \"content/articles/my-first-post.en.md\"\n  }\n}\n```\n\n## الخطوة الثالثة: ارفع التغييرات\n\nارفع الملفات إلى المستودع. يظهر المقال في المدونة مع وقت القراءة وجدول المحتويات والوسوم والمقالات ذات الصلة.\n\n## ما يدعمه Markdown هنا\n\nالعناوين والفقرات و**الخط العريض** و*المائل* و`الكود المضمّن` والروابط والقوائم والاقتباسات وكتل الأكواد مع زر النسخ. لا يُعرض HTML الخام أبداً، وهذا يحافظ على أمان المدونة.\n",
+   "en": "> Sample article. It only explains the blog system and is not a published article. Delete it when you add your first real one.\n\nThe blog reads its articles from Markdown files. There is no database and no build step.\n\n## Step 1: write the Markdown file\n\nCreate one file per language inside `content/articles/`. Name it after the article id:\n\n```text\ncontent/articles/my-first-post.ar.md\ncontent/articles/my-first-post.en.md\n```\n\n## Step 2: register it in articles.json\n\nAdd an entry to `data/articles.json`:\n\n```json\n{\n  \"id\": \"my-first-post\",\n  \"category\": \"guides\",\n  \"tags\": [\"android\"],\n  \"published\": \"2026-12-01\",\n  \"updated\": \"2026-12-01\",\n  \"title\": { \"ar\": \"عنوان\", \"en\": \"Title\" },\n  \"excerpt\": { \"ar\": \"ملخص\", \"en\": \"Summary\" },\n  \"file\": {\n    \"ar\": \"content/articles/my-first-post.ar.md\",\n    \"en\": \"content/articles/my-first-post.en.md\"\n  }\n}\n```\n\n## Step 3: commit\n\nPush the files. The article appears on the blog page with its reading time, table of contents, tags and related articles.\n\n## Supported Markdown\n\nHeadings, paragraphs, **bold**, *italic*, `inline code`, links, lists, quotes and fenced code blocks with a copy button. Raw HTML is never rendered, which keeps the blog safe.\n"
+  },
+  "rtl-friendly-android-layouts": {
+   "ar": "> مقال نموذجي. يلخّص نقاطاً عامة ومعروفة وليس مكتوباً كمقال منشور.\n\nالعربية تحتاج إلى واجهات من اليمين إلى اليسار (RTL). يعكس Android الواجهات تلقائياً إذا اتبعت بعض القواعد.\n\n## أعلن دعم RTL\n\nفي ملف `AndroidManifest.xml`:\n\n```xml\n<application\n    android:supportsRtl=\"true\"\n    ... />\n```\n\n## استخدم start وend\n\nفضّل `start` و`end` على `left` و`right`:\n\n```xml\n<TextView\n    android:layout_marginStart=\"16dp\"\n    android:textAlignment=\"viewStart\" />\n```\n\n## اختبر الاتجاهين\n\nغيّر لغة الجهاز إلى العربية أو فعّل خيار \"Force RTL layout direction\" من خيارات المطوّر، وراجع كل شاشة.\n\n## الأيقونات التي تحمل اتجاهاً\n\nأسهم الرجوع وما يشبهها يجب أن تنعكس في RTL. فعّل `android:autoMirrored=\"true\"` في الرسومات المتجهة عند الحاجة.\n",
+   "en": "> Sample article. It summarises general, well-known points and is not written as a published piece.\n\nArabic needs right-to-left (RTL) layouts. Android mirrors layouts for you when you follow a few rules.\n\n## Declare RTL support\n\nIn `AndroidManifest.xml`:\n\n```xml\n<application\n    android:supportsRtl=\"true\"\n    ... />\n```\n\n## Use start and end\n\nPrefer `start` and `end` over `left` and `right`:\n\n```xml\n<TextView\n    android:layout_marginStart=\"16dp\"\n    android:textAlignment=\"viewStart\" />\n```\n\n## Test both directions\n\nSwitch the device language to Arabic, or enable \"Force RTL layout direction\" in developer options, and check every screen.\n\n## Icons that carry direction\n\nBack arrows and similar icons should mirror in RTL. Set `android:autoMirrored=\"true\"` on vector drawables where it makes sense.\n"
+  }
+ },
+ "profile": {
+  "about": {
+   "p1": {
+    "ar": "أنا ثابت الذعمري، مطوّر برمجيات من اليمن أهتم بتطوير تطبيقات Android والبرمجة والأدوات التقنية. درست تقنية المعلومات في جامعة تعز وتخرجت عام 2023.",
+    "en": "I am Thabit Alzamari, a software developer from Yemen interested in Android apps, programming and technical tools. I studied Information Technology at Taiz University and graduated in 2023."
+   },
+   "p2": {
+    "ar": "أبني مشاريعي بلغات Java وPython وJavaScript، وأصمم الواجهات بـ XML وHTML وCSS.",
+    "en": "I build my projects with Java, Python and JavaScript, and design interfaces with XML, HTML and CSS."
+   }
+  }
+ }
+}

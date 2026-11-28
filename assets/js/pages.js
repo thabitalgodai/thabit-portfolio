@@ -1,6 +1,7 @@
 import { h, icon, bi, tx, ROOT, U, clear, loadJSON, loadText, loadingBox, errorBox, emptyBox, externalLink, biDate, onLang, getLang, copyText, bindAttr, fmtDate } from './core.js';
 import { renderMarkdown, codeBlock, highlight } from './md.js';
 import { TOOLS, CATS } from './tools.js';
+import { appRow } from './store.js';
 
 const rv = (el) => { el.classList.add('rv'); return el; };
 const secHead = (eyebrow, title, sub, action) => h('div', { class: 'sec-head' }, h('div', null, h('span', { class: 'eyebrow' }, eyebrow), h('h2', { class: 'sec-title' }, bi(title)), sub ? h('p', { class: 'sec-sub' }, bi(sub)) : null), action || null);
@@ -49,7 +50,7 @@ const tk = (c, t) => h('span', { class: c }, t);
 
 /* ================= HOME ================= */
 export async function home(main, site) {
-  const [P, A, S] = await Promise.all([loadJSON('data/projects.json'), loadJSON('data/articles.json'), loadJSON('data/skills.json')]);
+  const [P, A, S] = await Promise.all([loadJSON('data/apps.json'), loadJSON('data/articles.json'), loadJSON('data/skills.json')]);
   const term = h('div', { class: 'term' }, h('div', { class: 'term-bar' }, h('i'), h('i'), h('i'), h('span', null, 'Thabit.kt')),
     h('pre', null, h('code', null,
       tk('tk-k', 'object '), tk('tk-t', 'Thabit'), tk('tk-p', ' {\n'),
@@ -68,22 +69,23 @@ export async function home(main, site) {
       socialRow(site)),
     h('div', { class: 'hero-art' }, term, h('span', { class: 'float-chip c1' }, icon('b-android'), 'Android'), h('span', { class: 'float-chip c2' }, icon('i-code-xml'), 'Java · XML'))));
 
-  const featured = P.projects.filter((p) => p.featured).sort((a, b) => a.order - b.order).slice(0, 3);
+  const featured = P.apps.filter((p) => p.featured).sort((a, b) => (a.order || 0) - (b.order || 0)).slice(0, 3);
+  const HS = (site.homepage && site.homepage.sections) || {}; const AB = (site.profile && site.profile.about) || {};
   const about = section('', h('div', { class: 'split' },
     rv(h('div', { class: 'prose' }, h('span', { class: 'eyebrow' }, '01 / about'), h('h2', { class: 'sec-title' }, bi({ ar: 'من أنا', en: 'About me' })),
-      h('p', null, bi({ ar: 'أنا ثابت الذعمري، مطوّر برمجيات من اليمن أهتم بتطوير تطبيقات Android والبرمجة والأدوات التقنية. درست تقنية المعلومات في جامعة تعز وتخرجت عام 2023.', en: 'I am Thabit Alzamari, a software developer from Yemen interested in Android apps, programming and technical tools. I studied Information Technology at Taiz University and graduated in 2023.' })),
-      h('p', null, bi({ ar: 'أبني مشاريعي بلغات Java وPython وJavaScript، وأصمم الواجهات بـ XML وHTML وCSS.', en: 'I build my projects with Java, Python and JavaScript, and design interfaces with XML, HTML and CSS.' })),
+      h('p', null, bi(AB.p1 || { ar: 'أنا ثابت الذعمري، مطوّر برمجيات من اليمن أهتم بتطوير تطبيقات Android والبرمجة والأدوات التقنية. درست تقنية المعلومات في جامعة تعز وتخرجت عام 2023.', en: 'I am Thabit Alzamari, a software developer from Yemen interested in Android apps, programming and technical tools. I studied Information Technology at Taiz University and graduated in 2023.' }) ),
+      h('p', null, bi(AB.p2 || { ar: 'أبني مشاريعي بلغات Java وPython وJavaScript، وأصمم الواجهات بـ XML وHTML وCSS.', en: 'I build my projects with Java, Python and JavaScript, and design interfaces with XML, HTML and CSS.' })),
       h('a', { class: 'btn btn-ghost', href: ROOT + 'about/' }, bi({ ar: 'المزيد عني', en: 'More about me' }), icon('i-arrow-right', 'flip-rtl')))),
     rv(h('div', { class: 'panel' }, h('ul', { class: 'facts' },
       [[{ ar: 'المجال', en: 'Field' }, { ar: 'البرمجة وتطوير التطبيقات', en: 'Programming & app development' }, 'i-code-xml'], [{ ar: 'الموقع', en: 'Location' }, site.location, 'i-map-pin'], [{ ar: 'التعليم', en: 'Education' }, { ar: 'جامعة تعز، تقنية المعلومات (2023)', en: 'Taiz University, IT (2023)' }, 'i-graduation-cap'], [{ ar: 'اللغات', en: 'Languages' }, { ar: 'العربية، الإنجليزية (متوسط)', en: 'Arabic, English (intermediate)' }, 'i-languages']]
         .map(([k, v, ic]) => h('li', null, icon(ic), h('span', { class: 'k' }, bi(k)), h('span', { class: 'v' }, bi(v)))))))));
-  const projects = section('alt', secHead('02 / projects', { ar: 'أبرز المشاريع', en: 'Featured projects' }, { ar: 'مشاريع أعمل عليها، وكل بطاقة تفتح صفحة تفاصيل.', en: 'Projects I work on. Each card opens a details page.' }, allLink('projects/')), h('div', { class: 'grid c3' }, featured.map((p) => rv(projectCard(p, P)))));
+  const projects = section('alt', secHead('02 / projects', { ar: 'أبرز المشاريع', en: 'Featured projects' }, { ar: 'مشاريع أعمل عليها، وكل بطاقة تفتح صفحة تفاصيل.', en: 'Projects I work on. Each card opens a details page.' }, allLink('projects/')), featured.length ? h('div', { class: 'app-list' }, featured.map((p) => rv(appRow(p, P.categories)))) : emptyBox({ ar: 'لا توجد تطبيقات بعد', en: 'No apps yet' }, null, 'i-package'));
   const skills = section('', secHead('03 / skills', { ar: 'المهارات التقنية', en: 'Technical skills' }, null, allLink('skills/')), h('div', { class: 'grid c3' }, S.skills.slice(0, 6).map((s) => rv(skillCard(s)))));
   const arts = A.articles.slice().sort((a, b) => b.published.localeCompare(a.published)).slice(0, 3);
   const articles = section('alt', secHead('04 / blog', { ar: 'أحدث المقالات', en: 'Latest articles' }, null, allLink('blog/')), arts.length ? h('div', { class: 'grid c3' }, arts.map((a) => rv(articleCard(a, A)))) : emptyBox({ ar: 'لا توجد مقالات بعد', en: 'No articles yet' }, { ar: 'ستظهر المقالات هنا عند نشرها.', en: 'Articles will appear here once published.' }, 'i-book-open'));
   const tools = section('', secHead('05 / tools', { ar: 'أدوات المطوّر', en: 'Developer tools' }, { ar: `${TOOLS.length} أداة تعمل داخل متصفحك دون إرسال بياناتك لأي خادم.`, en: `${TOOLS.length} tools that run in your browser without sending your data to any server.` }, allLink('tools/')), h('div', { class: 'grid c3' }, ['json-formatter', 'password-generator', 'hash', 'qr', 'color', 'playground'].map((id) => rv(toolCard(TOOLS.find((t) => t.id === id))))));
   const cta = section('', ctaBand(site));
-  main.append(hero, about, projects, skills, articles, tools, cta);
+  main.append(hero, ...[[about, 'about'], [projects, 'apps'], [skills, 'skills'], [articles, 'articles'], [tools, 'tools']].filter(([, k]) => HS[k] !== false).map(([n]) => n), cta);
 }
 
 /* ================= ABOUT ================= */
@@ -103,48 +105,8 @@ export async function about(main, site) {
     section('', ctaBand(site)));
 }
 
-/* ================= PROJECTS ================= */
-export async function projects(main) {
-  main.append(pageHero({ ar: 'المشاريع', en: 'Projects' }, { ar: 'مشاريعي البرمجية. ابحث وصفِّ وافرز حسب ما تريد.', en: 'My software projects. Search, filter and sort as you like.' }, crumb('projects/', { ar: 'المشاريع', en: 'Projects' })));
-  const holder = h('div', null, loadingBox()); main.append(section('', holder));
-  const P = await loadJSON('data/projects.json'); const state = { q: '', type: 'all', status: 'all', sort: 'order' };
-  const q = h('input', { class: 'field', type: 'search', autocomplete: 'off' }); bindAttr(q, 'placeholder', { ar: 'ابحث في المشاريع…', en: 'Search projects…' }); bindAttr(q, 'aria-label', { ar: 'بحث', en: 'Search' });
-  const seg = (key, opts) => { const box = h('div', { class: 'seg', role: 'group' }); const btns = opts.map(([v, lab]) => h('button', { type: 'button', 'aria-pressed': String(state[key] === v), onclick: () => { state[key] = v; btns.forEach((b, i) => b.setAttribute('aria-pressed', String(opts[i][0] === v))); render(); } }, bi(lab))); box.append(...btns); return box; };
-  const sortOpts = [['order', { ar: 'الترتيب الافتراضي', en: 'Default order' }], ['name', { ar: 'الاسم', en: 'Name' }], ['status', { ar: 'الحالة', en: 'Status' }]];
-  const sort = h('select', { class: 'field' }, ...sortOpts.map(([v, t]) => h('option', { value: v }, tx(t))));
-  onLang(() => { [...sort.options].forEach((o, i) => { o.textContent = tx(sortOpts[i][1]); }); });
-  bindAttr(sort, 'aria-label', { ar: 'ترتيب', en: 'Sort' });
-  const count = h('span', { class: 'result-count', 'aria-live': 'polite' }); const grid = h('div', { class: 'grid c3' });
-  q.addEventListener('input', () => { state.q = q.value.trim().toLowerCase(); render(); }); sort.addEventListener('change', () => { state.sort = sort.value; render(); });
-  const typeSeg = seg('type', [['all', { ar: 'الكل', en: 'All' }], ...Object.entries(P.types)]); const statSeg = seg('status', [['all', { ar: 'كل الحالات', en: 'Any status' }], ...Object.entries(P.statuses)]);
-  function render() {
-    let list = P.projects.filter((p) => (state.type === 'all' || p.type === state.type) && (state.status === 'all' || p.status === state.status) && (!state.q || [p.name.ar, p.name.en, p.altName, p.short.ar, p.short.en, ...p.tech].join(' ').toLowerCase().includes(state.q)));
-    const key = { order: (a, b) => a.order - b.order, name: (a, b) => a.altName.localeCompare(b.altName), status: (a, b) => a.status.localeCompare(b.status) }[state.sort]; list = list.sort(key);
-    clear(grid); if (!list.length) grid.append(emptyBox(U.noResults, U.noResultsHint, 'i-search')); else list.forEach((p) => grid.append(projectCard(p, P)));
-    clear(count).append(bi({ ar: `${list.length} من ${P.projects.length}`, en: `${list.length} of ${P.projects.length}` }));
-  }
-  clear(holder).append(h('div', { class: 'toolbar' }, h('div', { class: 'search' }, icon('i-search'), q), sort, count), h('div', { class: 'toolbar' }, typeSeg, statSeg), grid, h('p', { class: 'sec-sub' }, bi({ ar: 'ملاحظة: بعض المشاريع بلا روابط حالياً، وتُضاف الروابط والصور عند توفرها.', en: 'Note: some projects have no links yet. Links and images are added when available.' })));
-  render();
-}
-export async function project(main) {
-  const holder = h('div', null, loadingBox()); main.append(holder);
-  const id = new URLSearchParams(location.search).get('id'); const P = await loadJSON('data/projects.json'); const p = P.projects.find((x) => x.id === id);
-  clear(holder);
-  if (!p) { holder.append(section('', emptyBox({ ar: 'المشروع غير موجود', en: 'Project not found' }, null, 'i-search'), h('p', { style: null }, h('a', { class: 'btn btn-primary', href: ROOT + 'projects/' }, bi({ ar: 'كل المشاريع', en: 'All projects' }))))); return; }
-  document.title = p.altName + ' | THABIT ALZAMARI';
-  const feats = (l) => p.features[l].length ? h('ul', { class: 'checklist' }, p.features[l].map((f) => h('li', null, icon('i-circle-check'), h('span', null, f)))) : null;
-  const featPanel = p.features.ar.length ? h('div', { class: 'panel' }, h('h2', null, bi({ ar: 'المميزات', en: 'Features' })), h('div', { class: 'l-ar', lang: 'ar' }, feats('ar')), h('div', { class: 'l-en', lang: 'en' }, feats('en'))) : h('div', { class: 'panel' }, h('h2', null, bi({ ar: 'المميزات', en: 'Features' })), h('p', null, bi({ ar: 'لم تُعتمد قائمة مميزات لهذا المشروع بعد. ستُضاف عند تأكيدها.', en: 'No confirmed feature list for this project yet. It will be added once confirmed.' })));
-  const shots = h('div', { class: 'panel' }, h('h2', null, bi({ ar: 'لقطات الشاشة', en: 'Screenshots' })), p.screenshots.length ? h('div', { class: 'shots' }, p.screenshots.map((s) => h('div', { class: 'shot' }, h('img', { src: ROOT + s.src, alt: tx(s.alt), loading: 'lazy' })))) : h('div', null, h('div', { class: 'shots' }, [1, 2, 3].map(() => h('div', { class: 'shot' }, icon('i-smartphone'), h('span', null, bi({ ar: 'مساحة للقطة شاشة حقيقية', en: 'Placeholder for a real screenshot' }))))), h('p', { class: 'sec-sub' }, bi({ ar: 'ستُضاف لقطات التطبيق الحقيقية لاحقاً عبر الحقل screenshots في data/projects.json.', en: 'Real app screenshots will be added later through the screenshots field in data/projects.json.' }))));
-  const side = h('div', null,
-    h('div', { class: 'panel' }, h('h2', null, bi({ ar: 'نظرة سريعة', en: 'At a glance' })), h('ul', { class: 'facts' }, h('li', null, h('span', { class: 'k' }, bi({ ar: 'الحالة', en: 'Status' })), statusChip(P, p.status)), h('li', null, h('span', { class: 'k' }, bi({ ar: 'النوع', en: 'Type' })), h('span', { class: 'v' }, bi(P.types[p.type]))), h('li', null, h('span', { class: 'k' }, bi({ ar: 'التقنيات', en: 'Tech' })), h('span', { class: 'chips' }, p.tech.map((t) => h('span', { class: 'chip tech' }, t)))))),
-    h('div', { class: 'panel' }, h('h2', null, bi({ ar: 'الروابط', en: 'Links' })), p.links.length ? h('ul', { class: 'link-list' }, p.links.map((l) => h('li', null, externalLink(l.url, icon(l.icon || 'i-link-2'), h('span', null, bi(l.label)), icon('i-external-link', 'ext'))))) : h('p', { class: 'sec-sub' }, bi({ ar: 'لا توجد روابط عامة لهذا المشروع حالياً.', en: 'There are no public links for this project yet.' }))),
-    h('div', { class: 'panel' }, h('h2', null, bi({ ar: 'سجل التحديثات', en: 'Update log' })), p.updates.length ? h('ul', { class: 'checklist' }, p.updates.map((u) => h('li', null, icon('i-history'), h('span', null, `${u.date} · `, bi(u.text))))) : h('p', { class: 'sec-sub' }, bi({ ar: 'لا توجد تحديثات مسجّلة بعد.', en: 'No logged updates yet.' }))));
-  holder.append(pageHero(p.name, p.short, crumb('projects/', { ar: 'المشاريع', en: 'Projects' }).concat(['/', h('span', null, bi(p.name))])),
-    section('', h('div', { class: 'detail-grid' }, h('div', null,
-      h('div', { class: 'panel' }, h('h2', null, bi({ ar: 'نبذة عن المشروع', en: 'Overview' })), h('p', null, bi(p.description))),
-      h('div', { class: 'panel' }, h('h2', null, bi({ ar: 'المشكلة التي يعالجها', en: 'Problem it addresses' })), h('p', null, bi(p.problem)), h('h2', null, bi({ ar: 'الهدف', en: 'Goal' })), h('p', null, bi(p.goal))),
-      featPanel, shots), side), h('p', null, h('a', { class: 'btn btn-ghost', href: ROOT + 'projects/' }, icon('i-arrow-left', 'flip-rtl'), bi(U.back)))));
-}
+/* PROJECTS (app store) lives in store.js */
+export { projects, project } from './store.js';
 
 /* ================= SKILLS ================= */
 export async function skills(main) {
@@ -167,12 +129,17 @@ export async function blog(main) {
   clear(holder).append(h('div', { class: 'toolbar' }, h('div', { class: 'search' }, icon('i-search'), q), count), h('div', { class: 'toolbar' }, seg('cat', [['all', { ar: 'كل التصنيفات', en: 'All categories' }], ...Object.entries(A.categories)]), seg('tag', [['all', { ar: 'كل الوسوم', en: 'All tags' }], ...tags.map((t) => [t, t])])), grid, h('p', { class: 'sec-sub' }, bi({ ar: 'المقالات المعلّمة بـ "نموذج" توضيحية فقط ولا تمثل مقالات منشورة.', en: 'Articles marked "Sample" are illustrative only and are not published articles.' })));
   render();
 }
+async function articleMd(a, lg) {
+  try { const db = await import('./db.js'); const c = await db.dbGet('article_content/' + a.id + '/' + lg); if (typeof c === 'string' && c.trim()) return c; } catch (e) { /* fall back to the bundled file */ }
+  if (a.file && a.file[lg]) return loadText(a.file[lg]);
+  throw new Error('no article content');
+}
 export async function article(main) {
   const holder = h('div', null, loadingBox()); main.append(holder); const id = new URLSearchParams(location.search).get('id'); const A = await loadJSON('data/articles.json'); const a = A.articles.find((x) => x.id === id);
   if (!a) { clear(holder).append(section('', emptyBox({ ar: 'المقال غير موجود', en: 'Article not found' }, null, 'i-search'), h('a', { class: 'btn btn-primary', href: ROOT + 'blog/' }, bi({ ar: 'كل المقالات', en: 'All articles' })))); return; }
   const bodyHolder = h('div'); const tocHolder = h('div'); const rel = A.articles.filter((x) => x.id !== a.id && (x.category === a.category || x.tags.some((t) => a.tags.includes(t)))).slice(0, 2); const readEl = h('span');
   async function paint() { const lg = getLang(); document.title = tx(a.title) + ' | THABIT ALZAMARI'; clear(bodyHolder).append(loadingBox());
-    try { const md = await loadText(a.file[lg]); const r = renderMarkdown(md); clear(bodyHolder).append(r.node); clear(tocHolder);
+    try { const md = await articleMd(a, lg); const r = renderMarkdown(md); clear(bodyHolder).append(r.node); clear(tocHolder);
       if (r.headings.length > 1) tocHolder.append(h('nav', { class: 'toc', 'aria-label': 'Table of contents' }, h('h2', null, bi({ ar: 'المحتويات', en: 'Contents' })), h('ol', null, r.headings.map((x) => h('li', null, h('a', { href: '#' + x.id }, x.text))))));
       const mins = Math.max(1, Math.round(r.words / 200)); clear(readEl).append(icon('i-clock'), lg === 'ar' ? `${mins} دقيقة قراءة` : `${mins} min read`); } catch (e) { clear(bodyHolder).append(errorBox()); } }
   const url = location.href;

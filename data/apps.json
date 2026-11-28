@@ -1,0 +1,243 @@
+{
+ "categories": {
+  "android": {
+   "ar": "تطبيقات Android",
+   "en": "Android apps"
+  },
+  "tools": {
+   "ar": "أدوات برمجية",
+   "en": "Developer tools"
+  },
+  "web": {
+   "ar": "ويب",
+   "en": "Web"
+  }
+ },
+ "apps": [
+  {
+   "id": "hasabati",
+   "name": {
+    "ar": "حساباتي",
+    "en": "Hasabati"
+   },
+   "short": {
+    "ar": "تطبيق Android محاسبي لإدارة الحسابات والعمليات المالية.",
+    "en": "An Android accounting app for managing accounts and financial operations."
+   },
+   "description": {
+    "ar": "حساباتي تطبيق Android محاسبي لإدارة الحسابات والعمليات المالية، ويشمل وظائف مثل إدارة العملاء والموردين والفواتير والسندات والمخزون والتقارير. المشروع تحت التطوير المستمر وبنسخة تجريبية، وغير منشور على Google Play.\n\nإدارة الحسابات والفواتير والمخزون بالورق أو بأدوات متفرقة تأخذ وقتاً وتسبب أخطاء. توفير تطبيق واحد على الهاتف يجمع العمليات المحاسبية الأساسية للأعمال الصغيرة.",
+    "en": "Hasabati is an Android accounting app for managing accounts and financial operations, with features such as customers and suppliers, invoices, vouchers, inventory and reports. It is under continuous development as a beta and is not published on Google Play.\n\nManaging accounts, invoices and stock on paper or with scattered tools is slow and error-prone. Give small businesses one phone app that covers the core accounting operations."
+   },
+   "categoryId": "android",
+   "stage": "in-progress",
+   "status": "published",
+   "featured": true,
+   "order": 1,
+   "developer": {
+    "ar": "ثابت الذعمري",
+    "en": "Thabit Alzamari"
+   },
+   "iconKey": "i-layers",
+   "features": {
+    "ar": [
+     "إدارة العملاء والموردين",
+     "الفواتير والسندات",
+     "المخزون",
+     "التقارير"
+    ],
+    "en": [
+     "Customers and suppliers",
+     "Invoices and vouchers",
+     "Inventory",
+     "Reports"
+    ]
+   },
+   "tech": [
+    "Java",
+    "Android",
+    "XML",
+    "Firebase"
+   ],
+   "links": [
+    {
+     "label": {
+      "ar": "مستودع ملفات APK على GitHub",
+      "en": "APK repository on GitHub"
+     },
+     "url": "https://github.com/thabitalgodai/appapk",
+     "icon": "b-github"
+    },
+    {
+     "label": {
+      "ar": "لوحة تحكم الإدارة (مستودع)",
+      "en": "Admin panel (repository)"
+     },
+     "url": "https://github.com/thabitalgodai/bok_admin-",
+     "icon": "b-github"
+    }
+   ],
+   "createdAt": "2026-11-28",
+   "updatedAt": "2026-11-28"
+  },
+  {
+   "id": "thabiteditor",
+   "name": {
+    "ar": "ThabitEditor",
+    "en": "ThabitEditor"
+   },
+   "short": {
+    "ar": "محرر أكواد برمجية لنظام Android.",
+    "en": "A code editor for Android."
+   },
+   "description": {
+    "ar": "ThabitEditor مشروع لتطوير محرر أكواد برمجية يعمل على Android وتحرير الأكواد من الهاتف. تُضاف تفاصيل الميزات عند اعتمادها.\n\nتحرير الأكواد على الهاتف يحتاج إلى أدوات مريحة. محرر أكواد برمجية بسيط وعملي لنظام Android.",
+    "en": "ThabitEditor is a project to develop a code editor for Android for editing code on the phone. Feature details will be added once confirmed.\n\nEditing code on a phone needs comfortable tooling. A simple, practical code editor for Android."
+   },
+   "categoryId": "android",
+   "stage": "experimental",
+   "status": "published",
+   "featured": true,
+   "order": 2,
+   "developer": {
+    "ar": "ثابت الذعمري",
+    "en": "Thabit Alzamari"
+   },
+   "iconKey": "i-square-terminal",
+   "tech": [
+    "Android"
+   ],
+   "links": [],
+   "createdAt": "2026-11-28",
+   "updatedAt": "2026-11-28"
+  },
+  {
+   "id": "xml-preview-pro",
+   "name": {
+    "ar": "XML Preview Pro",
+    "en": "XML Preview Pro"
+   },
+   "short": {
+    "ar": "معاينة وتصميم واجهات Android باستخدام XML.",
+    "en": "Preview and design Android interfaces using XML."
+   },
+   "description": {
+    "ar": "XML Preview Pro مشروع لمعاينة وتصميم واجهات Android باستخدام XML. تُضاف تفاصيل الميزات عند اعتمادها.\n\nرؤية نتيجة ملفات XML أثناء تصميم الواجهات تسرّع العمل. معاينة سريعة لواجهات Android المكتوبة بـ XML.",
+    "en": "XML Preview Pro is a project for previewing and designing Android interfaces using XML. Feature details will be added once confirmed.\n\nSeeing the result of XML layouts while designing speeds up the work. Quick preview of Android layouts written in XML."
+   },
+   "categoryId": "tools",
+   "stage": "experimental",
+   "status": "published",
+   "featured": true,
+   "order": 3,
+   "developer": {
+    "ar": "ثابت الذعمري",
+    "en": "Thabit Alzamari"
+   },
+   "iconKey": "i-eye",
+   "tech": [
+    "Android",
+    "XML"
+   ],
+   "links": [],
+   "createdAt": "2026-11-28",
+   "updatedAt": "2026-11-28"
+  },
+  {
+   "id": "password-manager",
+   "name": {
+    "ar": "Password Manager",
+    "en": "Password Manager"
+   },
+   "short": {
+    "ar": "مشروع لإدارة كلمات المرور.",
+    "en": "A project for managing passwords."
+   },
+   "description": {
+    "ar": "Password Manager مشروع لإدارة كلمات المرور. لم تُراجَع بعد طريقة التخزين والتشفير الفعلية، لذلك لا يُوصف المشروع بأنه آمن أو مشفّر بالكامل.\n\nحفظ كلمات المرور وتنظيمها في مكان واحد. إدارة كلمات المرور بشكل منظم.",
+    "en": "Password Manager is a project for managing passwords. Its actual storage and encryption have not been reviewed yet, so it is not described as secure or fully encrypted.\n\nKeeping passwords organised in one place. Organised password management."
+   },
+   "categoryId": "android",
+   "stage": "experimental",
+   "status": "published",
+   "featured": false,
+   "order": 4,
+   "developer": {
+    "ar": "ثابت الذعمري",
+    "en": "Thabit Alzamari"
+   },
+   "iconKey": "i-key-round",
+   "tech": [
+    "Android"
+   ],
+   "links": [],
+   "createdAt": "2026-11-28",
+   "updatedAt": "2026-11-28"
+  },
+  {
+   "id": "web",
+   "name": {
+    "ar": "مشاريع تطوير الويب",
+    "en": "Web Development Projects"
+   },
+   "short": {
+    "ar": "مجموعة من أعمال ومشاريع تطوير المواقع وتطبيقات الويب.",
+    "en": "A collection of website and web app projects."
+   },
+   "description": {
+    "ar": "مجموعة من أعمال ومشاريع تطوير المواقع وتطبيقات الويب، منها صفحات ومواقع منشورة في مستودعاتي على GitHub.\n\nبناء صفحات ويب واضحة وسريعة. تطبيق HTML وCSS وJavaScript في مشاريع حقيقية.",
+    "en": "A collection of website and web app work, with pages and sites published in my GitHub repositories.\n\nBuilding clear, fast web pages. Applying HTML, CSS and JavaScript in real projects."
+   },
+   "categoryId": "web",
+   "stage": "in-progress",
+   "status": "published",
+   "featured": true,
+   "order": 5,
+   "developer": {
+    "ar": "ثابت الذعمري",
+    "en": "Thabit Alzamari"
+   },
+   "iconKey": "i-globe",
+   "tech": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+   ],
+   "links": [
+    {
+     "label": {
+      "ar": "صفحة ويب لاستعارة كتب في الجامعة",
+      "en": "University book-lending web page"
+     },
+     "url": "https://github.com/thabitalgodai/student-library-hub-main",
+     "icon": "b-github"
+    },
+    {
+     "label": {
+      "ar": "مشروع متجر تطبيقات",
+      "en": "App store project"
+     },
+     "url": "https://github.com/thabitalgodai/app_store_new",
+     "icon": "b-github"
+    },
+    {
+     "label": {
+      "ar": "صفحة ويب توضيحية",
+      "en": "Demo web page"
+     },
+     "url": "https://github.com/thabitalgodai/thabit-html-",
+     "icon": "b-github"
+    },
+    {
+     "label": {
+      "ar": "الموقع الشخصي السابق",
+      "en": "Previous personal site"
+     },
+     "url": "https://github.com/thabitalgodai/portfolio",
+     "icon": "b-github"
+    }
+   ],
+   "createdAt": "2026-11-28",
+   "updatedAt": "2026-11-28"
+  }
+ ]
+}
