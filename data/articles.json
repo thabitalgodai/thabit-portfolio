@@ -1,0 +1,30 @@
+{
+  "categories": {
+    "guides": { "ar": "أدلة", "en": "Guides" },
+    "android": { "ar": "Android", "en": "Android" }
+  },
+  "articles": [
+    {
+      "id": "how-to-add-an-article",
+      "sample": true,
+      "category": "guides",
+      "tags": ["markdown", "blog"],
+      "published": "2026-11-28",
+      "updated": "2026-11-28",
+      "title": { "ar": "نموذج: كيف تضيف مقالاً جديداً إلى المدونة", "en": "Sample: how to add a new article to the blog" },
+      "excerpt": { "ar": "مقال توضيحي يشرح نظام المدونة المبني على ملفات Markdown. احذفه عند نشر أول مقال حقيقي.", "en": "An explanatory article describing the Markdown-based blog system. Delete it when you publish your first real article." },
+      "file": { "ar": "content/articles/how-to-add-an-article.ar.md", "en": "content/articles/how-to-add-an-article.en.md" }
+    },
+    {
+      "id": "rtl-friendly-android-layouts",
+      "sample": true,
+      "category": "android",
+      "tags": ["android", "xml", "rtl"],
+      "published": "2026-11-28",
+      "updated": "2026-11-28",
+      "title": { "ar": "نموذج: أساسيات دعم RTL في واجهات Android", "en": "Sample: RTL basics for Android layouts" },
+      "excerpt": { "ar": "نموذج يوضح تنسيق المقالات التقنية مع الأكواد، ويلخص نقاطاً عامة معروفة عن RTL في Android.", "en": "A sample showing how technical articles with code look, summarising well-known general points about RTL in Android." },
+      "file": { "ar": "content/articles/rtl-friendly-android-layouts.ar.md", "en": "content/articles/rtl-friendly-android-layouts.en.md" }
+    }
+  ]
+}

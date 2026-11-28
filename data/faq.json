@@ -1,0 +1,20 @@
+{
+  "faq": [
+    { "q": { "ar": "هل أدوات المطوّر ترسل بياناتي إلى خادم؟", "en": "Do the developer tools send my data to a server?" },
+      "a": { "ar": "لا. كل الأدوات تعمل داخل المتصفح فقط، ولا تُرسل المدخلات إلى أي خادم ولا تُخزَّن. الموقع نفسه ثابت بلا قاعدة بيانات.", "en": "No. Every tool runs inside your browser only. Inputs are not sent to any server and are not stored. The site itself is static with no database." } },
+    { "q": { "ar": "هل يستخدم الموقع أدوات تتبع أو تحليلات؟", "en": "Does the site use tracking or analytics?" },
+      "a": { "ar": "لا. لا توجد أدوات تتبع ولا ملفات تعريف ارتباط تحليلية. يُحفظ في المتصفح فقط اختيارك للغة والمظهر.", "en": "No. There are no trackers and no analytics cookies. Only your language and theme choices are saved in your browser." } },
+    { "q": { "ar": "هل تطبيق حساباتي موجود على Google Play؟", "en": "Is the Hasabati app on Google Play?" },
+      "a": { "ar": "لا، المشروع تحت التطوير بنسخة تجريبية وغير منشور على Google Play.", "en": "No. The project is a beta under development and is not published on Google Play." } },
+    { "q": { "ar": "لماذا لا توجد خوارزمية MD5 في أداة التجزئة؟", "en": "Why is MD5 missing from the hash tool?" },
+      "a": { "ar": "واجهة Web Crypto في المتصفحات لا تدعم MD5، وهي أصلاً غير مناسبة للحماية. نوفّر SHA-256 وSHA-384 وSHA-512، ونوفّر SHA-1 للتوافق فقط مع تنبيه واضح.", "en": "The browser Web Crypto API does not support MD5, and MD5 is unsuitable for security anyway. The tool offers SHA-256, SHA-384 and SHA-512, and SHA-1 for compatibility only, with a clear warning." } },
+    { "q": { "ar": "هل التجزئة هي نفسها التشفير؟", "en": "Is hashing the same as encryption?" },
+      "a": { "ar": "لا. التجزئة اتجاه واحد ولا يمكن عكسها، وتُستخدم للتحقق من سلامة البيانات. التشفير ثنائي الاتجاه ويمكن فك تشفيره بمفتاح.", "en": "No. Hashing is one-way and cannot be reversed; it is used to verify integrity. Encryption is two-way and can be decrypted with a key." } },
+    { "q": { "ar": "هل ملعب الأكواد آمن؟", "en": "Is the code playground safe?" },
+      "a": { "ar": "يُنفَّذ الكود داخل iframe بصندوق حماية (sandbox) بلا allow-same-origin، وفي صفحة منفصلة سياسة CSP الخاصة بها تمنع الاتصال بالشبكة. هذا يقلل المخاطر لكنه ليس ضماناً مطلقاً.", "en": "Code runs in a sandboxed iframe without allow-same-origin, inside a separate page whose own CSP blocks network access. This reduces risk but is not an absolute guarantee." } },
+    { "q": { "ar": "كيف أتواصل معك؟", "en": "How can I contact you?" },
+      "a": { "ar": "عبر البريد الإلكتروني أو تيليجرام أو واتساب أو لينكدإن أو ماسنجر. كلها في صفحة التواصل.", "en": "By e-mail, Telegram, WhatsApp, LinkedIn or Messenger. All are on the Contact page." } },
+    { "q": { "ar": "كيف أضيف مشروعاً أو مقالاً؟", "en": "How do I add a project or an article?" },
+      "a": { "ar": "بتعديل ملفات JSON وMarkdown داخل مجلدي data وcontent دون المساس بملفات التصميم. التفاصيل في README.", "en": "By editing the JSON and Markdown files in the data and content folders, without touching design files. Details are in the README." } }
+  ]
+}

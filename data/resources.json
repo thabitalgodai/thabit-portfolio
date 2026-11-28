@@ -1,0 +1,19 @@
+{
+  "categories": [
+    { "id": "android", "title": { "ar": "Android", "en": "Android" } },
+    { "id": "web", "title": { "ar": "الويب", "en": "Web" } },
+    { "id": "security", "title": { "ar": "الأمان وإمكانية الوصول", "en": "Security & Accessibility" } },
+    { "id": "hosting", "title": { "ar": "الاستضافة", "en": "Hosting" } }
+  ],
+  "resources": [
+    { "category": "android", "title": { "ar": "Android Developers", "en": "Android Developers" }, "desc": { "ar": "التوثيق الرسمي لتطوير تطبيقات Android.", "en": "The official documentation for Android development." }, "url": "https://developer.android.com/" },
+    { "category": "android", "title": { "ar": "توثيق Kotlin", "en": "Kotlin documentation" }, "desc": { "ar": "المرجع الرسمي للغة Kotlin.", "en": "The official Kotlin language reference." }, "url": "https://kotlinlang.org/docs/home.html" },
+    { "category": "android", "title": { "ar": "توثيق Firebase", "en": "Firebase documentation" }, "desc": { "ar": "أدلة خدمات Firebase للتطبيقات.", "en": "Guides for Firebase services in apps." }, "url": "https://firebase.google.com/docs" },
+    { "category": "web", "title": { "ar": "MDN Web Docs", "en": "MDN Web Docs" }, "desc": { "ar": "مرجع HTML وCSS وJavaScript.", "en": "Reference for HTML, CSS and JavaScript." }, "url": "https://developer.mozilla.org/" },
+    { "category": "web", "title": { "ar": "web.dev", "en": "web.dev" }, "desc": { "ar": "إرشادات الأداء وأفضل ممارسات الويب.", "en": "Performance guidance and web best practices." }, "url": "https://web.dev/" },
+    { "category": "web", "title": { "ar": "توثيق Python", "en": "Python documentation" }, "desc": { "ar": "التوثيق الرسمي للغة Python.", "en": "The official Python documentation." }, "url": "https://docs.python.org/3/" },
+    { "category": "security", "title": { "ar": "OWASP Cheat Sheet Series", "en": "OWASP Cheat Sheet Series" }, "desc": { "ar": "ملخصات عملية لأمان التطبيقات.", "en": "Practical application security cheat sheets." }, "url": "https://cheatsheetseries.owasp.org/" },
+    { "category": "security", "title": { "ar": "إرشادات WCAG", "en": "WCAG guidelines" }, "desc": { "ar": "معايير إمكانية الوصول إلى الويب.", "en": "Web accessibility standards." }, "url": "https://www.w3.org/WAI/standards-guidelines/wcag/" },
+    { "category": "hosting", "title": { "ar": "توثيق GitHub Pages", "en": "GitHub Pages documentation" }, "desc": { "ar": "كيفية نشر المواقع الثابتة على GitHub Pages.", "en": "How to publish static sites on GitHub Pages." }, "url": "https://docs.github.com/en/pages" }
+  ]
+}

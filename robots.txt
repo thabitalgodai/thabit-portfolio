@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /thabit-portfolio/tools/sandbox/
+
+Sitemap: https://thabitalgodai.github.io/thabit-portfolio/sitemap.xml

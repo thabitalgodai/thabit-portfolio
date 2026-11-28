@@ -1,0 +1,32 @@
+{
+  "name": { "ar": "ثابت الذعمري", "en": "THABIT ALZAMARI" },
+  "brand": "THABIT ALZAMARI",
+  "role": { "ar": "مطوّر تطبيقات Android", "en": "Android Developer" },
+  "location": { "ar": "اليمن", "en": "Yemen" },
+  "tagline": {
+    "ar": "أبني تطبيقات Android وأدوات برمجية، وأتعلّم وأطوّر مشاريعي خطوة بخطوة.",
+    "en": "I build Android apps and developer tools, learning and improving my projects step by step."
+  },
+  "description": {
+    "ar": "الموقع الشخصي للمطوّر ثابت الذعمري: مشاريع Android، مهارات، مدونة تقنية وأدوات مطوّر تعمل داخل المتصفح.",
+    "en": "Personal site of developer Thabit Alzamari: Android projects, skills, a technical blog and in-browser developer tools."
+  },
+  "contact": {
+    "email": "sabet122x@gmail.com",
+    "_note": "Single source of truth for the public e-mail address. Change it here only."
+  },
+  "links": [
+    { "id": "github", "icon": "b-github", "label": { "ar": "GitHub", "en": "GitHub" }, "url": "https://github.com/thabitalgodai" },
+    { "id": "telegram", "icon": "b-telegram", "label": { "ar": "تيليجرام", "en": "Telegram" }, "url": "https://t.me/thabitdev" },
+    { "id": "whatsapp", "icon": "b-whatsapp", "label": { "ar": "واتساب", "en": "WhatsApp" }, "url": "https://wa.me/967736091318" },
+    { "id": "linkedin", "icon": "b-linkedin", "label": { "ar": "لينكدإن", "en": "LinkedIn" }, "url": "https://www.linkedin.com/in/thabit-algodai-32141a235" },
+    { "id": "messenger", "icon": "b-messenger", "label": { "ar": "ماسنجر فيسبوك", "en": "Facebook Messenger" }, "url": "https://m.me/thabitalgodai" }
+  ],
+  "languages": ["ar", "en"],
+  "design": { "defaultLanguage": "ar", "defaultTheme": "light", "themes": ["light", "dark", "auto"] },
+  "seo": {
+    "siteUrl": "https://thabitalgodai.github.io/thabit-portfolio/",
+    "titleSuffix": { "ar": "ثابت الذعمري | مطوّر Android", "en": "Thabit Alzamari | Android Developer" },
+    "keywords": { "ar": "ثابت الذعمري, مطور Android, تطبيقات أندرويد, برمجة, اليمن", "en": "Thabit Alzamari, Android developer, Android apps, programming, Yemen" }
+  }
+}

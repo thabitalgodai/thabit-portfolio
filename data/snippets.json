@@ -1,0 +1,157 @@
+{
+ "snippets": [
+  {
+   "id": "java-toast",
+   "lang": "java",
+   "title": {
+    "ar": "إظهار Toast في Android",
+    "en": "Show a Toast in Android"
+   },
+   "desc": {
+    "ar": "رسالة قصيرة للمستخدم من داخل Activity.",
+    "en": "A short message to the user from inside an Activity."
+   },
+   "tags": [
+    "android",
+    "java"
+   ],
+   "code": "Toast.makeText(this, \"Saved\", Toast.LENGTH_SHORT).show();"
+  },
+  {
+   "id": "java-recycler",
+   "lang": "java",
+   "title": {
+    "ar": "تهيئة RecyclerView",
+    "en": "Set up a RecyclerView"
+   },
+   "desc": {
+    "ar": "ربط قائمة بمحوّل ومخطط خطي.",
+    "en": "Attach a list to an adapter and a linear layout manager."
+   },
+   "tags": [
+    "android",
+    "java"
+   ],
+   "code": "RecyclerView list = findViewById(R.id.list);\nlist.setLayoutManager(new LinearLayoutManager(this));\nlist.setAdapter(new MyAdapter(items));"
+  },
+  {
+   "id": "kotlin-extension",
+   "lang": "kotlin",
+   "title": {
+    "ar": "دالة امتداد في Kotlin",
+    "en": "A Kotlin extension function"
+   },
+   "desc": {
+    "ar": "إضافة دالة لنوع موجود دون وراثته.",
+    "en": "Add a function to an existing type without inheriting from it."
+   },
+   "tags": [
+    "kotlin"
+   ],
+   "code": "fun String.isValidEmail(): Boolean =\n    android.util.Patterns.EMAIL_ADDRESS.matcher(this).matches()\n\n// usage\nval ok = \"user@example.com\".isValidEmail()"
+  },
+  {
+   "id": "xml-card",
+   "lang": "xml",
+   "title": {
+    "ar": "بطاقة بسيطة بـ XML",
+    "en": "A simple card in XML"
+   },
+   "desc": {
+    "ar": "عنصر MaterialCardView بحواف مستديرة.",
+    "en": "A MaterialCardView with rounded corners."
+   },
+   "tags": [
+    "android",
+    "xml"
+   ],
+   "code": "<com.google.android.material.card.MaterialCardView\n    android:layout_width=\"match_parent\"\n    android:layout_height=\"wrap_content\"\n    app:cardCornerRadius=\"16dp\"\n    app:cardElevation=\"2dp\">\n\n    <TextView\n        android:layout_width=\"match_parent\"\n        android:layout_height=\"wrap_content\"\n        android:padding=\"16dp\"\n        android:text=\"@string/hello\" />\n</com.google.android.material.card.MaterialCardView>"
+  },
+  {
+   "id": "xml-rtl",
+   "lang": "xml",
+   "title": {
+    "ar": "خصائص start وend بدل left وright",
+    "en": "Use start and end instead of left and right"
+   },
+   "desc": {
+    "ar": "تجعل الواجهة تنعكس تلقائياً في RTL.",
+    "en": "Makes the layout mirror automatically in RTL."
+   },
+   "tags": [
+    "android",
+    "xml",
+    "rtl"
+   ],
+   "code": "<TextView\n    android:layout_width=\"wrap_content\"\n    android:layout_height=\"wrap_content\"\n    android:layout_marginStart=\"16dp\"\n    android:paddingEnd=\"8dp\"\n    android:textAlignment=\"viewStart\" />"
+  },
+  {
+   "id": "python-json",
+   "lang": "python",
+   "title": {
+    "ar": "قراءة ملف JSON في Python",
+    "en": "Read a JSON file in Python"
+   },
+   "desc": {
+    "ar": "فتح ملف بترميز UTF-8 وتحويله إلى قاموس.",
+    "en": "Open a UTF-8 file and load it into a dict."
+   },
+   "tags": [
+    "python",
+    "json"
+   ],
+   "code": "import json\n\nwith open(\"data.json\", encoding=\"utf-8\") as f:\n    data = json.load(f)\n\nprint(data.get(\"name\"))"
+  },
+  {
+   "id": "js-debounce",
+   "lang": "js",
+   "title": {
+    "ar": "دالة debounce في JavaScript",
+    "en": "A debounce function in JavaScript"
+   },
+   "desc": {
+    "ar": "تأخير التنفيذ حتى يتوقف المستخدم عن الكتابة.",
+    "en": "Delay execution until the user stops typing."
+   },
+   "tags": [
+    "javascript"
+   ],
+   "code": "function debounce(fn, wait = 250) {\n  let timer;\n  return (...args) => {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn(...args), wait);\n  };\n}\n\ninput.addEventListener(\"input\", debounce(e => search(e.target.value)));"
+  },
+  {
+   "id": "css-logical",
+   "lang": "css",
+   "title": {
+    "ar": "خصائص CSS المنطقية لدعم RTL",
+    "en": "CSS logical properties for RTL"
+   },
+   "desc": {
+    "ar": "تعمل بنفس الكود في العربية والإنجليزية.",
+    "en": "One code path for both Arabic and English."
+   },
+   "tags": [
+    "css",
+    "rtl"
+   ],
+   "code": ".card {\n  padding-inline: 1rem;\n  margin-inline-start: auto;\n  border-inline-start: 3px solid currentColor;\n  text-align: start;\n}"
+  },
+  {
+   "id": "firebase-read",
+   "lang": "java",
+   "title": {
+    "ar": "قراءة قيمة من Firebase Realtime Database",
+    "en": "Read a value from Firebase Realtime Database"
+   },
+   "desc": {
+    "ar": "مستمع لمرة واحدة. قيّد قواعد القراءة والكتابة دائماً.",
+    "en": "A one-time listener. Always restrict read and write rules."
+   },
+   "tags": [
+    "firebase",
+    "android",
+    "java"
+   ],
+   "code": "DatabaseReference ref = FirebaseDatabase.getInstance().getReference(\"items\");\nref.get().addOnCompleteListener(task -> {\n    if (task.isSuccessful()) {\n        Log.d(\"DB\", String.valueOf(task.getResult().getValue()));\n    }\n});"
+  }
+ ]
+}

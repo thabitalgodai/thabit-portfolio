@@ -1,0 +1,10 @@
+{
+  "entries": [
+    { "version": "1.0.0", "date": "2026-11-28", "type": "site",
+      "title": { "ar": "الإصدار الأول من الموقع", "en": "First release of the site" },
+      "items": {
+        "ar": ["صفحات: الرئيسية، من أنا، المشاريع، المهارات، المدونة، الأدوات، السيرة، التواصل، التحديثات، المقتطفات، الموارد، الأسئلة الشائعة", "ثنائي اللغة (العربية افتراضياً) مع RTL وLTR كاملين", "وضع فاتح وداكن وتلقائي", "أدوات مطوّر تعمل داخل المتصفح", "محتوى مُدار بملفات JSON وMarkdown"],
+        "en": ["Pages: Home, About, Projects, Skills, Blog, Tools, Resume, Contact, Changelog, Snippets, Resources, FAQ", "Bilingual (Arabic default) with full RTL and LTR", "Light, dark and automatic themes", "In-browser developer tools", "Content managed with JSON and Markdown files"]
+      } }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "fullName": {
+    "ar": "ثابت محمد راشد الذعمري",
+    "en": "Thabit Muhammad Rashid Al-Dha'mari"
+  },
+  "field": {
+    "ar": "البرمجة وتطوير التطبيقات",
+    "en": "Programming and application development"
+  },
+  "location": {
+    "ar": "اليمن",
+    "en": "Yemen"
+  },
+  "education": [
+    {
+      "title": {
+        "ar": "جامعة تعز",
+        "en": "Taiz University"
+      },
+      "detail": {
+        "ar": "تقنية المعلومات",
+        "en": "Information Technology"
+      },
+      "period": {
+        "ar": "التخرج: 2023",
+        "en": "Graduated: 2023"
+      }
+    },
+    {
+      "title": {
+        "ar": "مدرسة 26 سبتمبر",
+        "en": "26 September School"
+      },
+      "detail": {
+        "ar": "",
+        "en": ""
+      },
+      "period": {
+        "ar": "",
+        "en": ""
+      }
+    }
+  ],
+  "skills": [
+    "Java",
+    "Python",
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "XML"
+  ],
+  "languages": [
+    {
+      "name": {
+        "ar": "العربية",
+        "en": "Arabic"
+      },
+      "level": {
+        "ar": "",
+        "en": ""
+      }
+    },
+    {
+      "name": {
+        "ar": "الإنجليزية",
+        "en": "English"
+      },
+      "level": {
+        "ar": "متوسط",
+        "en": "Intermediate"
+      }
+    }
+  ]
+}

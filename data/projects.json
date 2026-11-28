@@ -1,0 +1,146 @@
+{
+  "statuses": {
+    "completed": { "ar": "مكتمل", "en": "Completed", "icon": "i-circle-check" },
+    "in-progress": { "ar": "قيد التطوير", "en": "In development", "icon": "i-refresh-cw" },
+    "experimental": { "ar": "تجريبي", "en": "Experimental", "icon": "i-sparkles" }
+  },
+  "types": {
+    "android": { "ar": "تطبيقات Android", "en": "Android apps" },
+    "tools": { "ar": "أدوات برمجية", "en": "Developer tools" },
+    "web": { "ar": "ويب", "en": "Web" }
+  },
+  "projects": [
+    {
+      "id": "hasabati",
+      "name": { "ar": "حساباتي", "en": "Hasabati" },
+      "altName": "Hasabati",
+      "type": "android",
+      "status": "in-progress",
+      "featured": true,
+      "order": 1,
+      "date": "2026-11-28",
+      "tech": ["Java", "Android", "XML", "Firebase"],
+      "icon": "i-layers",
+      "short": { "ar": "تطبيق Android محاسبي لإدارة الحسابات والعمليات المالية.", "en": "An Android accounting app for managing accounts and financial operations." },
+      "description": {
+        "ar": "حساباتي تطبيق Android محاسبي لإدارة الحسابات والعمليات المالية، ويشمل وظائف مثل إدارة العملاء والموردين والفواتير والسندات والمخزون والتقارير. المشروع تحت التطوير المستمر وبنسخة تجريبية، وغير منشور على Google Play.",
+        "en": "Hasabati is an Android accounting app for managing accounts and financial operations, with features such as customers and suppliers, invoices, vouchers, inventory and reports. It is under continuous development as a beta and is not published on Google Play."
+      },
+      "problem": {
+        "ar": "إدارة الحسابات والفواتير والمخزون بالورق أو بأدوات متفرقة تأخذ وقتاً وتسبب أخطاء.",
+        "en": "Managing accounts, invoices and stock on paper or with scattered tools is slow and error-prone."
+      },
+      "goal": {
+        "ar": "توفير تطبيق واحد على الهاتف يجمع العمليات المحاسبية الأساسية للأعمال الصغيرة.",
+        "en": "Give small businesses one phone app that covers the core accounting operations."
+      },
+      "features": {
+        "ar": ["إدارة العملاء والموردين", "الفواتير والسندات", "المخزون", "التقارير"],
+        "en": ["Customers and suppliers", "Invoices and vouchers", "Inventory", "Reports"]
+      },
+      "links": [
+        { "label": { "ar": "مستودع ملفات APK على GitHub", "en": "APK repository on GitHub" }, "url": "https://github.com/thabitalgodai/appapk", "icon": "b-github" },
+        { "label": { "ar": "لوحة تحكم الإدارة (مستودع)", "en": "Admin panel (repository)" }, "url": "https://github.com/thabitalgodai/bok_admin-", "icon": "b-github" }
+      ],
+      "screenshots": [],
+      "updates": []
+    },
+    {
+      "id": "thabiteditor",
+      "name": { "ar": "ThabitEditor", "en": "ThabitEditor" },
+      "altName": "ThabitEditor",
+      "type": "android",
+      "status": "experimental",
+      "featured": true,
+      "order": 2,
+      "date": "2026-11-28",
+      "tech": ["Android"],
+      "icon": "i-square-terminal",
+      "short": { "ar": "محرر أكواد برمجية لنظام Android.", "en": "A code editor for Android." },
+      "description": {
+        "ar": "ThabitEditor مشروع لتطوير محرر أكواد برمجية يعمل على Android وتحرير الأكواد من الهاتف. تُضاف تفاصيل الميزات عند اعتمادها.",
+        "en": "ThabitEditor is a project to develop a code editor for Android for editing code on the phone. Feature details will be added once confirmed."
+      },
+      "problem": { "ar": "تحرير الأكواد على الهاتف يحتاج إلى أدوات مريحة.", "en": "Editing code on a phone needs comfortable tooling." },
+      "goal": { "ar": "محرر أكواد برمجية بسيط وعملي لنظام Android.", "en": "A simple, practical code editor for Android." },
+      "features": { "ar": [], "en": [] },
+      "links": [],
+      "screenshots": [],
+      "updates": []
+    },
+    {
+      "id": "xml-preview-pro",
+      "name": { "ar": "XML Preview Pro", "en": "XML Preview Pro" },
+      "altName": "XML Preview Pro",
+      "type": "tools",
+      "status": "experimental",
+      "featured": true,
+      "order": 3,
+      "date": "2026-11-28",
+      "tech": ["Android", "XML"],
+      "icon": "i-eye",
+      "short": { "ar": "معاينة وتصميم واجهات Android باستخدام XML.", "en": "Preview and design Android interfaces using XML." },
+      "description": {
+        "ar": "XML Preview Pro مشروع لمعاينة وتصميم واجهات Android باستخدام XML. تُضاف تفاصيل الميزات عند اعتمادها.",
+        "en": "XML Preview Pro is a project for previewing and designing Android interfaces using XML. Feature details will be added once confirmed."
+      },
+      "problem": { "ar": "رؤية نتيجة ملفات XML أثناء تصميم الواجهات تسرّع العمل.", "en": "Seeing the result of XML layouts while designing speeds up the work." },
+      "goal": { "ar": "معاينة سريعة لواجهات Android المكتوبة بـ XML.", "en": "Quick preview of Android layouts written in XML." },
+      "features": { "ar": [], "en": [] },
+      "links": [],
+      "screenshots": [],
+      "updates": []
+    },
+    {
+      "id": "password-manager",
+      "name": { "ar": "Password Manager", "en": "Password Manager" },
+      "altName": "Password Manager",
+      "type": "android",
+      "status": "experimental",
+      "featured": false,
+      "order": 4,
+      "date": "2026-11-28",
+      "tech": ["Android"],
+      "icon": "i-key-round",
+      "short": { "ar": "مشروع لإدارة كلمات المرور.", "en": "A project for managing passwords." },
+      "description": {
+        "ar": "Password Manager مشروع لإدارة كلمات المرور. لم تُراجَع بعد طريقة التخزين والتشفير الفعلية، لذلك لا يُوصف المشروع بأنه آمن أو مشفّر بالكامل.",
+        "en": "Password Manager is a project for managing passwords. Its actual storage and encryption have not been reviewed yet, so it is not described as secure or fully encrypted."
+      },
+      "problem": { "ar": "حفظ كلمات المرور وتنظيمها في مكان واحد.", "en": "Keeping passwords organised in one place." },
+      "goal": { "ar": "إدارة كلمات المرور بشكل منظم.", "en": "Organised password management." },
+      "features": { "ar": [], "en": [] },
+      "links": [],
+      "screenshots": [],
+      "updates": []
+    },
+    {
+      "id": "web",
+      "name": { "ar": "مشاريع تطوير الويب", "en": "Web Development Projects" },
+      "altName": "Web projects",
+      "type": "web",
+      "status": "in-progress",
+      "featured": true,
+      "order": 5,
+      "date": "2026-11-28",
+      "tech": ["HTML", "CSS", "JavaScript"],
+      "icon": "i-globe",
+      "short": { "ar": "مجموعة من أعمال ومشاريع تطوير المواقع وتطبيقات الويب.", "en": "A collection of website and web app projects." },
+      "description": {
+        "ar": "مجموعة من أعمال ومشاريع تطوير المواقع وتطبيقات الويب، منها صفحات ومواقع منشورة في مستودعاتي على GitHub.",
+        "en": "A collection of website and web app work, with pages and sites published in my GitHub repositories."
+      },
+      "problem": { "ar": "بناء صفحات ويب واضحة وسريعة.", "en": "Building clear, fast web pages." },
+      "goal": { "ar": "تطبيق HTML وCSS وJavaScript في مشاريع حقيقية.", "en": "Applying HTML, CSS and JavaScript in real projects." },
+      "features": { "ar": [], "en": [] },
+      "links": [
+        { "label": { "ar": "صفحة ويب لاستعارة كتب في الجامعة", "en": "University book-lending web page" }, "url": "https://github.com/thabitalgodai/student-library-hub-main", "icon": "b-github" },
+        { "label": { "ar": "مشروع متجر تطبيقات", "en": "App store project" }, "url": "https://github.com/thabitalgodai/app_store_new", "icon": "b-github" },
+        { "label": { "ar": "صفحة ويب توضيحية", "en": "Demo web page" }, "url": "https://github.com/thabitalgodai/thabit-html-", "icon": "b-github" },
+        { "label": { "ar": "الموقع الشخصي السابق", "en": "Previous personal site" }, "url": "https://github.com/thabitalgodai/portfolio", "icon": "b-github" }
+      ],
+      "screenshots": [],
+      "updates": []
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "categories": [
+    { "id": "languages", "icon": "i-braces", "title": { "ar": "لغات البرمجة", "en": "Programming Languages" } },
+    { "id": "mobile", "icon": "i-smartphone", "title": { "ar": "تطوير الموبايل", "en": "Mobile Development" } },
+    { "id": "web", "icon": "i-globe", "title": { "ar": "تطوير الويب", "en": "Web Development" } },
+    { "id": "tools", "icon": "i-wrench", "title": { "ar": "أدوات وتقنيات", "en": "Tools & Technologies" } }
+  ],
+  "skills": [
+    { "id": "java", "name": "Java", "icon": "i-coffee", "category": "languages", "desc": { "ar": "لغة البرمجة التي أبني بها منطق تطبيقات Android.", "en": "The language I use for Android app logic." }, "projects": ["hasabati"] },
+    { "id": "python", "name": "Python", "icon": "b-python", "category": "languages", "desc": { "ar": "للسكربتات والأدوات المساعدة.", "en": "For scripts and helper tools." }, "projects": [] },
+    { "id": "javascript", "name": "JavaScript", "icon": "b-javascript", "category": "languages", "desc": { "ar": "للتفاعل في الويب وبناء الأدوات.", "en": "For web interactivity and building tools." }, "projects": ["web"] },
+    { "id": "android", "name": "Android Development", "icon": "b-android", "category": "mobile", "desc": { "ar": "تطوير تطبيقات Android كاملة وواجهاتها.", "en": "Building Android apps and their interfaces." }, "projects": ["hasabati", "thabiteditor", "xml-preview-pro", "password-manager"] },
+    { "id": "xml", "name": "XML", "icon": "i-file-code", "category": "mobile", "desc": { "ar": "تصميم واجهات Android وملفات الموارد.", "en": "Designing Android layouts and resource files." }, "projects": ["hasabati", "xml-preview-pro"] },
+    { "id": "html", "name": "HTML", "icon": "b-html5", "category": "web", "desc": { "ar": "بنية صفحات الويب الدلالية.", "en": "Semantic structure for web pages." }, "projects": ["web"] },
+    { "id": "css", "name": "CSS", "icon": "b-css", "category": "web", "desc": { "ar": "تنسيق الصفحات وتصميمها.", "en": "Styling and layout for pages." }, "projects": ["web"] },
+    { "id": "firebase", "name": "Firebase", "icon": "b-firebase", "category": "tools", "desc": { "ar": "مستخدم في مشروع حساباتي كخلفية للبيانات.", "en": "Used as the data backend in the Hasabati project." }, "projects": ["hasabati"] }
+  ]
+}
