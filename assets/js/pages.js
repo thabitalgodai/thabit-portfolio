@@ -110,7 +110,9 @@ export async function projects(main) {
   const P = await loadJSON('data/projects.json'); const state = { q: '', type: 'all', status: 'all', sort: 'order' };
   const q = h('input', { class: 'field', type: 'search', autocomplete: 'off' }); bindAttr(q, 'placeholder', { ar: 'ابحث في المشاريع…', en: 'Search projects…' }); bindAttr(q, 'aria-label', { ar: 'بحث', en: 'Search' });
   const seg = (key, opts) => { const box = h('div', { class: 'seg', role: 'group' }); const btns = opts.map(([v, lab]) => h('button', { type: 'button', 'aria-pressed': String(state[key] === v), onclick: () => { state[key] = v; btns.forEach((b, i) => b.setAttribute('aria-pressed', String(opts[i][0] === v))); render(); } }, bi(lab))); box.append(...btns); return box; };
-  const sort = h('select', { class: 'field' }, h('option', { value: 'order' }, bi({ ar: 'الترتيب الافتراضي', en: 'Default order' })), h('option', { value: 'name' }, bi({ ar: 'الاسم', en: 'Name' })), h('option', { value: 'status' }, bi({ ar: 'الحالة', en: 'Status' })));
+  const sortOpts = [['order', { ar: 'الترتيب الافتراضي', en: 'Default order' }], ['name', { ar: 'الاسم', en: 'Name' }], ['status', { ar: 'الحالة', en: 'Status' }]];
+  const sort = h('select', { class: 'field' }, ...sortOpts.map(([v, t]) => h('option', { value: v }, tx(t))));
+  onLang(() => { [...sort.options].forEach((o, i) => { o.textContent = tx(sortOpts[i][1]); }); });
   bindAttr(sort, 'aria-label', { ar: 'ترتيب', en: 'Sort' });
   const count = h('span', { class: 'result-count', 'aria-live': 'polite' }); const grid = h('div', { class: 'grid c3' });
   q.addEventListener('input', () => { state.q = q.value.trim().toLowerCase(); render(); }); sort.addEventListener('change', () => { state.sort = sort.value; render(); });
