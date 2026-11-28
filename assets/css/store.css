@@ -136,3 +136,7 @@ body.lock{overflow:hidden}
 
 /* static crawlable copy: visible without JS, visually hidden (but still readable text) once JS runs, so it never shifts the layout */
 .js .prerender{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+
+/* reserve space while the page builds, to reduce layout shift */
+.js main{min-height:100vh}
+.js:not(.ready) main{padding-top:68px}
