@@ -3,6 +3,7 @@
 import { h, icon, bi, tx, ROOT, U, clear, loadJSON, loadingBox, emptyBox, externalLink, biDate, onLang, getLang, copyText, bindAttr, toast, safeUrl } from './core.js';
 import { pageHero } from './pages.js';
 import * as DB from './db.js';
+import * as Auth from './auth-ui.js';
 
 const STAGES = {
   completed: { ar: 'مكتمل', en: 'Completed', icon: 'i-circle-check' },
@@ -221,17 +222,7 @@ function reviews(box, a, statRating, statReviews) {
     composerBox.append(btn);
     if (user) composerBox.append(h('span', { class: 'who' }, h('span', { class: 'muted' }, bi({ ar: 'مسجّل باسم ', en: 'Signed in as ' })), h('b', null, user.displayName || user.email || ''), h('button', { class: 'link-btn', type: 'button', onclick: async () => { await DB.signOutUser(); } }, bi({ ar: 'تسجيل الخروج', en: 'Sign out' }))));
   }
-  function signInSheet() {
-    bottomSheet((close) => {
-      const status = h('div', { class: 'status-line warn', hidden: true, role: 'alert' });
-      const go = h('button', { class: 'btn btn-primary g-btn', type: 'button', onclick: async () => {
-        go.disabled = true; status.hidden = true;
-        try { sessionStorage.setItem('ta-pending-review', a.id); const u = await DB.signInGoogle(); if (u) { sessionStorage.removeItem('ta-pending-review'); close(); } }
-        catch (e) { go.disabled = false; clear(status).append(bi(e && e.code === 'auth/popup-closed-by-user' ? { ar: 'أُغلقت نافذة تسجيل الدخول.', en: 'The sign-in window was closed.' } : { ar: 'تعذّر تسجيل الدخول. تأكد من تفعيل Google في Firebase وإضافة النطاق.', en: 'Sign-in failed. Make sure Google sign-in is enabled in Firebase and the domain is authorized.' })); status.hidden = false; }
-      } }, icon('i-user'), bi({ ar: 'المتابعة باستخدام Google', en: 'Continue with Google' }));
-      return h('div', { class: 'sheet-body' }, h('h3', null, bi({ ar: 'سجّل الدخول للمشاركة', en: 'Sign in to take part' })), h('p', null, bi({ ar: 'يلزم تسجيل الدخول بحساب Google لإضافة تقييم أو تعليق. نعرض اسمك وصورتك العامة فقط مع تقييمك.', en: 'You need to sign in with Google to rate or comment. Only your public name and photo are shown with your review.' })), go, status, h('button', { class: 'link-btn', type: 'button', onclick: close }, bi({ ar: 'ليس الآن', en: 'Not now' })));
-    });
-  }
+  function signInSheet() { sessionStorage.setItem('ta-pending-review', a.id); Auth.openSignInSheet(); }
   function openComposer() {
     const m = mine(); let rating = m ? m.rating : 0;
     bottomSheet((close) => {

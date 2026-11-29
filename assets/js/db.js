@@ -11,7 +11,9 @@ export function fb() {
     const db = m.getDatabase(app);
     /* local testing only: never active on the live domain */
     if ((location.hostname === 'localhost' || location.hostname === '127.0.0.1') && sessionStorage.getItem('ta-emulator')) m.connectDatabaseEmulator(db, '127.0.0.1', 9000);
-    return { m, app, db, auth: m.getAuth(app) };
+    const auth = m.getAuth(app);
+    if ((location.hostname === 'localhost' || location.hostname === '127.0.0.1') && sessionStorage.getItem('ta-emulator')) m.connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
+    return { m, app, db, auth };
   });
   return fbp;
 }
@@ -87,6 +89,8 @@ export async function signInGoogle() {
     throw e;
   }
 }
+/* One Tap / Sign in with Google button returns a Google ID token; Firebase turns it into the same user as popup sign-in. */
+export async function signInWithIdToken(idToken) { const { m, auth } = await fb(); return (await m.signInWithCredential(auth, m.GoogleAuthProvider.credential(idToken))).user; }
 export async function finishRedirect() { try { const { m, auth } = await fb(); return (await m.getRedirectResult(auth))?.user || null; } catch (e) { return null; } }
 export async function signOutUser() { const { m, auth } = await fb(); await m.signOut(auth); }
 

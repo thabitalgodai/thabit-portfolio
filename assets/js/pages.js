@@ -36,15 +36,15 @@ function skillCard(s) {
 function contactCards(site, withEmail = true) {
   const mail = { icon: 'i-mail', label: { ar: 'البريد الإلكتروني', en: 'Email' }, url: 'mailto:' + site.contact.email, text: site.contact.email, id: 'email' };
   const items = [...(withEmail ? [mail] : []), ...site.links.map((l) => ({ ...l, text: l.url.replace(/^https?:\/\/(www\.)?/, '') }))];
-  return h('div', { class: 'grid c3' }, items.map((l) => rv(h('a', { class: 'contact-card', href: l.url, ...(l.id === 'email' ? {} : { target: '_blank', rel: 'noopener noreferrer' }) }, h('span', { class: 'tile' }, icon(l.icon)), h('span', null, h('b', null, bi(l.label)), h('small', null, l.text))))));
+  return h('div', { class: 'grid c3' }, items.map((l) => rv(h('a', { class: 'contact-card', 'data-p': l.id, href: l.url, ...(l.id === 'email' ? {} : { target: '_blank', rel: 'noopener noreferrer' }) }, h('span', { class: 'tile' }, icon(l.icon)), h('span', null, h('b', null, bi(l.label)), h('small', null, l.text))))));
 }
 function ctaBand(site) {
   return h('div', { class: 'cta-band rv' }, h('h2', null, bi({ ar: 'لنتحدث عن فكرتك أو مشروعك', en: "Let's talk about your idea or project" })), h('p', null, bi({ ar: 'راسلني عبر البريد أو أي من وسائل التواصل، وسأردّ عليك.', en: 'Email me or use any of the channels, and I will get back to you.' })),
     h('div', { class: 'cta-row' }, h('a', { class: 'btn btn-primary', href: 'mailto:' + site.contact.email }, icon('i-mail'), bi({ ar: 'أرسل بريداً', en: 'Send an email' })), h('a', { class: 'btn btn-ghost', href: ROOT + 'contact/' }, bi({ ar: 'كل وسائل التواصل', en: 'All contact options' }), icon('i-arrow-right', 'flip-rtl'))));
 }
 function socialRow(site) {
-  const ul = h('ul', { class: 'social' }, site.links.map((l) => { const a = externalLink(l.url, icon(l.icon)); bindAttr(a, 'aria-label', l.label); bindAttr(a, 'title', l.label); return h('li', null, a); }));
-  const m = h('a', { href: 'mailto:' + site.contact.email }, icon('i-mail')); bindAttr(m, 'aria-label', { ar: 'البريد الإلكتروني', en: 'Email' }); ul.append(h('li', null, m)); return ul;
+  const ul = h('ul', { class: 'social' }, site.links.map((l) => { const a = externalLink(l.url, icon(l.icon)); bindAttr(a, 'aria-label', l.label); bindAttr(a, 'title', l.label); return h('li', { 'data-p': l.id }, a); }));
+  const m = h('a', { href: 'mailto:' + site.contact.email }, icon('i-mail')); bindAttr(m, 'aria-label', { ar: 'البريد الإلكتروني', en: 'Email' }); ul.append(h('li', { 'data-p': 'email' }, m)); return ul;
 }
 const tk = (c, t) => h('span', { class: c }, t);
 

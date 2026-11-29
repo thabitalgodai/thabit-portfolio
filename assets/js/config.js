@@ -14,3 +14,6 @@ export const firebaseConfig = {
 export const APP_CHECK_SITE_KEY = '';
 /* Network timeout for reading content before falling back to the bundled copy (ms). */
 export const DB_TIMEOUT = 3500;
+/* Google Identity Services (One Tap). The OAuth Web client ID is public, never put the client secret here.
+   It is the "Web client (auto created by Google Service)" of the Firebase project. */
+export const GOOGLE_CLIENT_ID = '261089984732-8cipcmv1ei6pq4ma4usl67u0dffvdjh1.apps.googleusercontent.com';

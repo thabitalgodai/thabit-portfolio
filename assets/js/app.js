@@ -7,6 +7,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWor
 
 const page = document.body.dataset.page;
 const site = await buildLayout(page);
+import('./auth-ui.js').then((a) => a.initAuth()).catch((e) => console.warn('auth-ui', e));
 const main = document.getElementById('main');
 main.replaceChildren();
 try { await pages[page](main, site); } catch (e) { console.error(e); main.append(h('div', { class: 'wrap section' }, errorBox())); }

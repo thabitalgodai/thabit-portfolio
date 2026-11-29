@@ -62,17 +62,18 @@ export async function buildLayout(pageId) {
   const closeBtn = h('button', { class: 'icon-btn', type: 'button', onclick: closeDrawer }, icon('i-x')); bindAttr(closeBtn, 'aria-label', { ar: 'إغلاق القائمة', en: 'Close menu' });
   drawer.append(h('div', { class: 'drawer-bg', onclick: closeDrawer }), h('nav', { class: 'drawer-panel', 'aria-label': 'Mobile' },
     h('div', { class: 'drawer-top' }, h('span', { class: 'brand-name' }, site.brand), closeBtn),
+    h('div', { class: 'user-slot', hidden: true }),
     [...NAV, ...MORE].map((n) => link(n, 'd-link'))));
 
   const header = h('header', { class: 'site-header' }, h('div', { class: 'wrap nav' },
     h('a', { class: 'brand', href: ROOT }, logoMark(), h('span', { class: 'brand-name' }, site.brand)),
     h('ul', { class: 'nav-links' }, NAV.map((n) => h('li', null, link(n))), h('li', { class: 'nav-more' }, moreBtn, pop)),
-    h('div', { class: 'nav-tools' }, langBtn, themeBtn, menuBtn)));
+    h('div', { class: 'nav-tools' }, h('div', { class: 'user-avatar-slot', hidden: true }), langBtn, themeBtn, menuBtn)));
 
   /* ---- footer ---- */
   const email = site.contact.email;
-  const socials = h('ul', { class: 'social social-row' }, site.links.map((l) => h('li', null, externalLink(l.url, icon(l.icon), h('span', { class: 'soc-label' }, bi(l.label))))));
-  socials.append(h('li', null, h('a', { href: 'mailto:' + email }, icon('i-mail'), h('span', { class: 'soc-label' }, bi({ ar: 'البريد', en: 'Email' })))));
+  const socials = h('ul', { class: 'social social-row' }, site.links.map((l) => h('li', { 'data-p': l.id }, externalLink(l.url, icon(l.icon), h('span', { class: 'soc-label' }, bi(l.label))))));
+  socials.append(h('li', { 'data-p': 'email' }, h('a', { href: 'mailto:' + email }, icon('i-mail'), h('span', { class: 'soc-label' }, bi({ ar: 'البريد', en: 'Email' })))));
   const footer = h('footer', { class: 'site-footer' }, h('div', { class: 'wrap' },
     h('div', { class: 'foot-grid' },
       h('div', null, h('a', { class: 'brand', href: ROOT }, logoMark(), h('span', { class: 'brand-name' }, site.brand)),
