@@ -1,7 +1,7 @@
 /* Service worker: offline shell + fast repeat visits.
    Same-origin GET only. Firebase / Google requests are never touched (they are cross-origin).
    Bump VERSION when you want every visitor to drop old caches. */
-const VERSION = 'v3';
+const VERSION = 'v4';
 const CORE = `ta-core-${VERSION}`;
 const RUNTIME = `ta-run-${VERSION}`;
 const SCOPE = self.registration.scope;

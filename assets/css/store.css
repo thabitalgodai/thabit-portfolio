@@ -205,3 +205,29 @@ body.lock{overflow:hidden}
 @media(max-width:61.99rem){.user-avatar-slot{display:none!important}}
 .nav-links a{white-space:nowrap}
 @media(max-width:80rem){.nav-links a{padding-inline:.5rem;font-size:.9rem}.nav-links+.nav-tools{margin-inline-start:var(--s2)}}
+
+/* ---- v4: Play-style app rows, flush projects page, richer reviews ---- */
+.section-flush{padding-top:var(--s4)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.app-row{align-items:center;padding:.75rem .9rem}
+.app-icon{width:4rem;height:4rem;border-radius:24%}
+.app-main h3{font-size:1.05rem;margin:0 0 .1rem;font-weight:700}
+.app-cats{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;font-size:.84rem;color:var(--accent-text);font-weight:600}
+.app-cats .dot{width:.22rem;height:.22rem;border-radius:50%;background:currentColor;opacity:.55;display:inline-block}
+.app-stats{display:flex;align-items:center;gap:.9rem;margin-top:.3rem;font-size:.84rem;color:var(--text-2)}
+.app-stats .app-rating{margin:0}
+.app-size{display:inline-flex;align-items:center;gap:.25rem;color:var(--text-3)}
+.app-size .icon{width:.85rem;height:.85rem}
+.review{display:block;margin-top:var(--s3);padding:var(--s4);border:1px solid var(--border);border-radius:var(--r);background:linear-gradient(150deg,var(--cg-from) 0%,var(--t1) 140%);box-shadow:var(--shadow-1)}
+.review.mine{border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
+.rev-head{display:flex;align-items:center;gap:.7rem}
+.rev-who{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.25}
+.rev-who b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rev-date{font-size:.78rem}
+.rev-stars{margin-top:.55rem}
+.rev-text{margin:.45rem 0 0;color:var(--text);line-height:1.7}
+.admin-reply{margin-top:.8rem;padding:.7rem .85rem;border-radius:12px;background:color-mix(in srgb,var(--accent) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 22%,var(--border));border-inline-start:3px solid var(--accent)}
+.rep-head{display:flex;align-items:center;gap:.4rem;font-size:.88rem;color:var(--accent-text)}
+.rep-head .icon{width:1rem;height:1rem}
+.rep-head small{margin-inline-start:auto}
+.admin-reply p{margin:.35rem 0 0;color:var(--text-2);line-height:1.65}

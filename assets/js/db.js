@@ -80,7 +80,22 @@ export const dbReachable = () => isSeeded().then((v) => v !== null);
 
 /* ---- auth ---- */
 export async function currentUser() { const { auth } = await fb(); await auth.authStateReady?.(); return auth.currentUser; }
-export async function watchAuth(cb) { const { m, auth } = await fb(); return m.onAuthStateChanged(auth, cb); }
+/* Visitor profile: users/users_portfolio/{uid}. Written once per session after sign-in; failures never break the page. */
+const synced = new Set();
+export async function syncUser(u) {
+  if (!u || synced.has(u.uid)) return; synced.add(u.uid);
+  try {
+    const { m, db } = await fb(); const r = m.ref(db, 'users/users_portfolio/' + u.uid);
+    const old = await withTimeout(m.get(r)); const first = !old.exists();
+    const rec = { displayName: String(u.displayName || u.email || 'User').slice(0, 80), lastLoginAt: m.serverTimestamp() };
+    if (u.email) rec.email = String(u.email).slice(0, 120);
+    if (u.photoURL && /^https:\/\//.test(u.photoURL)) rec.photoURL = u.photoURL.slice(0, 500);
+    rec.provider = 'google';
+    if (first) rec.createdAt = m.serverTimestamp();
+    await m.update(r, rec);
+  } catch (e) { synced.delete(u.uid); console.warn('profile sync skipped', e && e.code); }
+}
+export async function watchAuth(cb) { const { m, auth } = await fb(); return m.onAuthStateChanged(auth, (u) => { if (u) syncUser(u); cb(u); }); }
 export async function signInGoogle() {
   const { m, auth } = await fb(); const p = new m.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
   try { return (await m.signInWithPopup(auth, p)).user; }

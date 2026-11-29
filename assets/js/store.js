@@ -44,11 +44,15 @@ function iconBox(a, cls = '') {
   else b.append(icon(a.iconKey || 'i-package'));
   return b;
 }
+const catIds = (a) => (Array.isArray(a.categoryIds) && a.categoryIds.length ? a.categoryIds : a.categoryId ? [a.categoryId] : []);
+const catLabel = (cats, id) => bi((cats && cats[id]) || id);
 export function appRow(a, cats) {
   const rating = el('span', 'app-rating'); rating.append(icon('i-star', 'star on'), h('span', { class: 'muted' }, '—'));
-  const meta = h('div', { class: 'app-meta' }, h('span', { class: 'chip' }, bi((cats && cats[a.categoryId]) || a.categoryId || '')), a.stage && STAGES[a.stage] ? h('span', { class: 'status ' + a.stage }, icon(STAGES[a.stage].icon), bi(STAGES[a.stage])) : null, a.version ? h('span', { class: 'chip mono' }, 'v' + a.version) : null);
+  const ids = catIds(a).slice(0, 3); const cl = el('div', 'app-cats');
+  ids.forEach((id, i) => { if (i) cl.append(h('i', { class: 'dot', 'aria-hidden': 'true' })); cl.append(h('span', null, catLabel(cats, id))); });
+  const size = a.sizeMB ? h('span', { class: 'app-size ltr' }, icon('i-download'), a.sizeMB + ' MB') : null;
   const row = h('a', { class: 'app-row', href: ROOT + 'projects/project/?id=' + encodeURIComponent(a.id) }, iconBox(a),
-    h('div', { class: 'app-main' }, h('h3', null, bi(a.name)), h('p', { class: 'app-short' }, bi(a.short || { ar: '', en: '' })), meta, rating),
+    h('div', { class: 'app-main' }, h('h3', null, bi(a.name)), cl, h('div', { class: 'app-stats' }, rating, size)),
     icon('i-arrow-right', 'chev flip-rtl'));
   row._rating = rating; return row;
 }
@@ -61,8 +65,7 @@ async function fillRating(row, a) {
 }
 
 export async function projects(main) {
-  main.append(pageHero({ ar: 'المشاريع', en: 'Projects' }, { ar: 'متجر تطبيقاتي. ابحث وصفِّ وافرز، وافتح أي تطبيق لترى تفاصيله وتقييماته.', en: 'My app store. Search, filter and sort, then open any app for its details and reviews.' }, [h('a', { href: ROOT }, bi(T.home)), '/', h('a', { href: ROOT + 'projects/' }, bi(T.apps))]));
-  const holder = h('div', null, loadingBox()); main.append(h('section', { class: 'section' }, h('div', { class: 'wrap' }, holder)));
+  const holder = h('div', null, loadingBox()); main.append(h('section', { class: 'section section-flush' }, h('div', { class: 'wrap' }, h('h1', { class: 'sr-only' }, bi({ ar: 'المشاريع', en: 'Projects' })), holder)));
   let D; try { D = await loadJSON('data/apps.json'); } catch (e) { clear(holder).append(h('div', { class: 'err-box', role: 'alert' }, bi(U.loadError))); return; }
   const apps = D.apps || []; const cats = D.categories || {};
   const st = { q: '', cat: 'all', stage: 'all', sort: 'order', shown: 10 };
@@ -188,11 +191,10 @@ export async function project(main) {
     infoRow({ ar: 'متطلبات Android', en: 'Android requirement' }, a.minAndroid ? h('span', { class: 'ltr' }, 'Android ' + a.minAndroid + '+') : null),
     infoRow({ ar: 'تاريخ الرفع', en: 'Uploaded' }, dateOrNull(a.createdAt)), infoRow({ ar: 'آخر تحديث', en: 'Last updated' }, dateOrNull(a.updatedAt)),
     infoRow({ ar: 'التقنيات', en: 'Tech' }, (a.tech || []).length ? h('span', { class: 'chips' }, a.tech.map((t) => h('span', { class: 'chip tech' }, t))) : null)));
-  const links = (a.links || []).filter((l) => l && httpsUrl(l.url)).length ? h('section', { class: 'blk' }, h('h2', null, bi({ ar: 'روابط', en: 'Links' })), h('ul', { class: 'link-list' }, a.links.filter((l) => httpsUrl(l.url)).map((l) => h('li', null, externalLink(httpsUrl(l.url), icon(l.icon || 'i-link-2'), h('span', null, bi(l.label || { ar: l.url, en: l.url })), icon('i-external-link', 'ext')))))) : null;
 
   const reviewsBlk = h('section', { class: 'blk', id: 'reviews' }); 
   holder.append(bar, h('div', { class: 'wrap app-page' }, head, stats, install, shotsPanel,
-    aboutBlk(a), feats, wn, reviewsBlk, hist, info, links));
+    aboutBlk(a), feats, wn, reviewsBlk, hist, info));
   reviews(reviewsBlk, a, statRating, statReviews);
 }
 
@@ -252,8 +254,12 @@ function reviews(box, a, statRating, statReviews) {
     sorted.slice(0, shown).forEach((r) => {
       const av = el('span', 'avatar'); const ph = httpsUrl(r.photo || ''); if (ph) { const im = el('img'); im.src = ph; im.alt = ''; im.loading = 'lazy'; im.referrerPolicy = 'no-referrer'; im.addEventListener('error', () => { im.remove(); av.textContent = (r.name || '?').trim().charAt(0).toUpperCase(); }); av.append(im); } else av.textContent = (r.name || '?').trim().charAt(0).toUpperCase();
       const rep = replies[r.uid]; 
-      body.append(h('article', { class: 'review' }, av, h('div', { class: 'rev-main' }, h('div', { class: 'rev-top' }, h('b', null, r.name || ''), user && r.uid === user.uid ? h('span', { class: 'chip' }, bi({ ar: 'تقييمك', en: 'You' })) : null), h('div', { class: 'rev-sub' }, stars(Number(r.rating) || 0, 'sm'), h('span', { class: 'muted' }, fmtTs(r.createdAt))), r.text ? h('p', { class: 'rev-text' }, r.text) : null,
-        rep && rep.text && rep.status !== 'hidden' ? h('div', { class: 'admin-reply' }, h('b', null, bi({ ar: 'رد المطوّر', en: 'Developer reply' })), h('p', null, bi(typeof rep.text === 'string' ? rep.text : rep.text)), rep.createdAt ? h('small', { class: 'muted' }, fmtTs(rep.createdAt)) : null) : null)));
+      const mineR = user && r.uid === user.uid; const repOk = rep && rep.text && rep.status !== 'hidden';
+      body.append(h('article', { class: 'review' + (mineR ? ' mine' : '') },
+        h('header', { class: 'rev-head' }, av, h('div', { class: 'rev-who' }, h('b', null, r.name || ''), h('span', { class: 'muted rev-date' }, fmtTs(r.createdAt))), mineR ? h('span', { class: 'chip' }, bi({ ar: 'تقييمك', en: 'You' })) : null),
+        h('div', { class: 'rev-stars' }, stars(Number(r.rating) || 0, 'sm')),
+        r.text ? h('p', { class: 'rev-text' }, r.text) : null,
+        repOk ? h('div', { class: 'admin-reply' }, h('div', { class: 'rep-head' }, icon('i-shield-check'), h('b', null, bi({ ar: 'رد المطوّر', en: 'Developer reply' })), rep.createdAt ? h('small', { class: 'muted' }, fmtTs(rep.createdAt)) : null), h('p', null, bi(rep.text))) : null));
     });
     if (list.length > shown) moreRow.append(h('button', { class: 'btn btn-ghost btn-sm', type: 'button', onclick: () => { shown += 8; paintList(); } }, bi({ ar: 'عرض المزيد', en: 'Show more' })));
   }
