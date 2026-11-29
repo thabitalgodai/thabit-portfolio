@@ -7,8 +7,9 @@
       ".write": false
     },
     "admins": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
       "$uid": {
-        ".read": "auth != null && (auth.uid === $uid || root.child('admins').child(auth.uid).val() === true)",
+        ".read": "auth != null && auth.uid === $uid",
         ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
         ".validate": "newData.isBoolean()"
       }
@@ -80,6 +81,7 @@
       ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
     },
     "reviews": {
+      ".read": true,
       "$appId": {
         ".read": true,
         ".indexOn": [
@@ -140,26 +142,29 @@
       "users_portfolio": {
         ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
         "$uid": {
-          ".read": "auth != null && auth.uid === $uid",
-          ".write": "auth != null && auth.uid === $uid",
-          ".validate": "newData.hasChildren(['displayName', 'lastLoginAt'])",
+          ".read": "auth != null && (auth.uid === $uid || root.child('admins').child(auth.uid).val() === true)",
+          ".write": "auth != null && (auth.uid === $uid || root.child('admins').child(auth.uid).val() === true)",
+          ".validate": "newData.hasChildren(['uid', 'displayName'])",
+          "uid": {
+            ".validate": "newData.val() === $uid"
+          },
           "displayName": {
-            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80"
+            ".validate": "newData.isString() && newData.val().length <= 80"
           },
           "email": {
-            ".validate": "newData.isString() && newData.val().length <= 120"
+            ".validate": "newData.isString() && newData.val().length <= 200"
           },
           "photoURL": {
-            ".validate": "newData.isString() && newData.val().length <= 500 && newData.val().matches(/^https:\\/\\//)"
-          },
-          "provider": {
-            ".validate": "newData.val() === 'google'"
+            ".validate": "newData.isString() && newData.val().length <= 500"
           },
           "createdAt": {
-            ".validate": "newData.isNumber() && (data.exists() ? newData.val() === data.val() : newData.val() === now)"
+            ".validate": "newData.isNumber()"
           },
           "lastLoginAt": {
-            ".validate": "newData.isNumber() && newData.val() === now"
+            ".validate": "newData.isNumber()"
+          },
+          "provider": {
+            ".validate": "newData.isString() && newData.val().length <= 40"
           },
           "$other": {
             ".validate": false
@@ -169,25 +174,29 @@
       "users_admin": {
         ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
         "$uid": {
-          ".write": "auth != null && auth.uid === $uid && root.child('admins').child(auth.uid).val() === true",
-          ".validate": "newData.hasChildren(['displayName', 'lastLoginAt'])",
+          ".read": "auth != null && (auth.uid === $uid || root.child('admins').child(auth.uid).val() === true)",
+          ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+          ".validate": "newData.hasChildren(['uid', 'displayName'])",
+          "uid": {
+            ".validate": "newData.val() === $uid"
+          },
           "displayName": {
             ".validate": "newData.isString() && newData.val().length <= 80"
           },
           "email": {
-            ".validate": "newData.isString() && newData.val().length <= 120"
+            ".validate": "newData.isString() && newData.val().length <= 200"
           },
           "photoURL": {
             ".validate": "newData.isString() && newData.val().length <= 500"
-          },
-          "provider": {
-            ".validate": "newData.val() === 'google'"
           },
           "createdAt": {
             ".validate": "newData.isNumber()"
           },
           "lastLoginAt": {
-            ".validate": "newData.isNumber() && newData.val() === now"
+            ".validate": "newData.isNumber()"
+          },
+          "provider": {
+            ".validate": "newData.isString() && newData.val().length <= 40"
           },
           "$other": {
             ".validate": false
