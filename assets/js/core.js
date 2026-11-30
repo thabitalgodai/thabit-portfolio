@@ -86,10 +86,10 @@ export function loadText(path) { return fetch(ROOT + path).then((r) => { if (!r.
 
 /* ---- toast & clipboard ---- */
 let toastEl, toastT;
-export function toast(msg) {
+export function toast(msg, ms = 1800) {
   if (!toastEl) { toastEl = h('div', { class: 'toast', role: 'status', 'aria-live': 'polite' }); document.body.append(toastEl); }
   clear(toastEl).append(bi(msg)); toastEl.classList.add('show');
-  clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 1800);
+  clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), ms);
 }
 export async function copyText(text) {
   try { await navigator.clipboard.writeText(text); }

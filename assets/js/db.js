@@ -94,7 +94,7 @@ export async function syncUser(u) {
     if (first) rec.createdAt = m.serverTimestamp();
     await m.update(r, rec);
   } catch (e) { synced.delete(u.uid); console.error('profile sync failed', e && e.code, e && e.message);
-    if (e && /permission_denied/i.test(String(e.code || e.message))) toast({ ar: 'تعذّر حفظ ملفك، قواعد قاعدة البيانات قديمة', en: 'Profile not saved: database rules are outdated' }); }
+    if (e && /permission_denied/i.test(String(e.code || e.message))) toast({ ar: 'تعذّر حفظ ملفك، قواعد قاعدة البيانات قديمة', en: 'Profile not saved: database rules are outdated' }, 5000); }
 }
 export async function watchAuth(cb) { const { m, auth } = await fb(); return m.onAuthStateChanged(auth, (u) => { if (u) syncUser(u); cb(u); }); }
 export async function signInGoogle() {
