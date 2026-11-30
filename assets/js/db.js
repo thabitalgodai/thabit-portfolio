@@ -1,7 +1,7 @@
 /* Firebase access layer: Realtime Database reads (with graceful fallback), Google sign-in, reviews.
    The SDK is a local bundle (assets/vendor/firebase.js) and loads lazily on first use. */
 import { firebaseConfig, APP_CHECK_SITE_KEY, DB_TIMEOUT } from './config.js';
-import { ROOT } from './core.js';
+import { ROOT, toast } from './core.js';
 
 let fbp;
 export function fb() {
@@ -93,7 +93,8 @@ export async function syncUser(u) {
     rec.provider = 'google';
     if (first) rec.createdAt = m.serverTimestamp();
     await m.update(r, rec);
-  } catch (e) { synced.delete(u.uid); console.warn('profile sync skipped', e && e.code); }
+  } catch (e) { synced.delete(u.uid); console.error('profile sync failed', e && e.code, e && e.message);
+    if (e && /permission_denied/i.test(String(e.code || e.message))) toast({ ar: 'تعذّر حفظ ملفك، قواعد قاعدة البيانات قديمة', en: 'Profile not saved: database rules are outdated' }); }
 }
 export async function watchAuth(cb) { const { m, auth } = await fb(); return m.onAuthStateChanged(auth, (u) => { if (u) syncUser(u); cb(u); }); }
 export async function signInGoogle() {
