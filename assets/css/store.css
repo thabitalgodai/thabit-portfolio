@@ -139,7 +139,10 @@ body.lock{overflow:hidden}
 
 /* reserve space while the page builds, to reduce layout shift */
 .js main{min-height:100vh}
-.js:not(.ready) main{padding-top:68px}
+.js:not(.ready) body:not(.has-initial-layout) main{padding-top:68px}
+/* Reserve the social row without showing snapshot contact links before live settings load. */
+.hero .first-social-space{min-height:2.85rem}
+html:not(.js) [data-initial-content] .loading{display:none}
 
 /* ===== v3 look: calmer, shorter cards with soft blue gradients ===== */
 :root,[data-theme=light]{--t1:#e9f0ff;--t2:#e4f5ff;--t3:#ece9ff;--t4:#e3f1fb;--cg-from:#ffffff}

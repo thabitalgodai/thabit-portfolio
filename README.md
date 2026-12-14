@@ -1,7 +1,7 @@
 # THABIT ALZAMARI — Personal Portfolio | موقع ثابت الذعمري الشخصي
 
 Bilingual (Arabic default, English optional), light/dark/auto, static developer portfolio.
-No backend, no database, no build step, no trackers.
+Static GitHub Pages hosting, with Firebase Realtime Database for live content. Serving the checked-in pages does not require a build.
 
 موقع شخصي ثنائي اللغة (العربية افتراضياً) بوضع فاتح وداكن وتلقائي. ثابت بلا خادم ولا قاعدة بيانات ولا خطوة بناء ولا تتبع.
 
@@ -48,7 +48,7 @@ npx serve .
 
 `data/site.json` holds the name, job title, tagline, contact links, **the public email address** (`contact.email`), languages, design defaults and SEO values. Change the email there only; it updates everywhere.
 
-If the site URL changes (new repo name or custom domain), update `seo.siteUrl` in `data/site.json`, then run `node scripts/gen-pages.mjs` and replace `/thabit-portfolio/` inside `404.html` if you did not regenerate it. (The generator rewrites it for you.)
+If the site URL changes (new repo name or custom domain), update `seo.siteUrl` in `data/site.json`, then run `npm ci && npm run generate` and replace `/thabit-portfolio/` inside `404.html` if you did not regenerate it. (The generator rewrites it for you.)
 
 ## 5. Add a new project
 
@@ -91,7 +91,7 @@ The two included articles are marked as samples. Delete them when you publish re
 
 1. Write a builder function in `assets/js/tools.js` that returns a DOM node (use the helpers in `tools-ui.js`; put pure logic in `lib.js`).
 2. Add it to the `TOOLS` array at the bottom: `{ id, cat, icon, title, desc, build }`.
-3. Add the id to the sitemap by running `node scripts/gen-pages.mjs`.
+3. Add the id to the sitemap by running `npm ci && npm run generate`.
 
 Rules: no network calls, no storing inputs, show errors in the status line, never use `innerHTML`.
 

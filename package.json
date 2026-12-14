@@ -1,0 +1,7 @@
+{
+  "name": "thabit-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": { "generate": "node scripts/gen-pages.mjs" },
+  "devDependencies": { "linkedom": "0.18.15" }
+}

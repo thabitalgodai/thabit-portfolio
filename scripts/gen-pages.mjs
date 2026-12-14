@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseHTML } from 'linkedom';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const site = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/site.json'), 'utf8'));
 const BASE = site.seo.siteUrl.replace(/\/?$/, '/');
@@ -91,6 +92,30 @@ function jsonld(p, url) {
   return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': g }).replace(/</g, '\\u003c')}</script>`;
 }
 
+/* Render from the actual browser components with a small build-only DOM. No remote data here. */
+const { document: renderDoc, window: renderWindow } = parseHTML('<html lang="ar" dir="rtl"><body data-root="./"></body></html>');
+globalThis.document = renderDoc;
+globalThis.window = renderWindow;
+globalThis.location = new URL(BASE);
+const { initialHeader } = await import('../assets/js/layout.js');
+const { homeHero } = await import('../assets/js/home-hero.js');
+const { loadingBox, bi, h } = await import('../assets/js/core.js');
+function initialMarkup(p, root) {
+  if (p.id !== 'home' && p.id !== 'projects') return null;
+  const rel = (root === './' ? './' : root);
+  const paths = (markup) => markup.replace(/href="\.\//g, `href="${rel}`);
+  const header = initialHeader(site, p.id);
+  // The live DOM uses a unique gradient per logo. Stable output keeps generation reproducible.
+  const grad = header.querySelector('linearGradient');
+  const logoRect = header.querySelector('rect');
+  grad.setAttribute('id', 'initial-brand-gradient'); logoRect.setAttribute('fill', 'url(#initial-brand-gradient)');
+  const content = p.id === 'home'
+    ? homeHero(site, { social: false })
+    : h('section', { class: 'section section-flush' }, h('div', { class: 'wrap' }, h('h1', { class: 'sr-only' }, bi({ ar: 'المشاريع', en: 'Projects' })), h('div', null, loadingBox())));
+  content.setAttribute('data-initial-content', '');
+  return { header: paths(header.outerHTML), content: paths(content.outerHTML) };
+}
+
 for (const p of PAGES) {
   const depth = p.file ? 0 : p.dir.split('/').filter(Boolean).length;
   const root = p.file ? BASEPATH : '../'.repeat(depth) || './';
@@ -98,6 +123,7 @@ for (const p of PAGES) {
   const titleAr = p.id === 'home' ? sfx.ar : `${p.ar[0]} | ${sfx.ar}`;
   const titleEn = p.id === 'home' ? sfx.en : `${p.en[0]} | ${sfx.en}`;
   const ld = jsonld(p, p.file ? BASE : url);
+  const initial = initialMarkup(p, root);
   const html = `<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -144,9 +170,9 @@ ${site.seo.googleSiteVerification ? `<meta name="google-site-verification" conte
 <script src="${root}assets/js/boot.js"></script>
 ${ld}
 </head>
-<body data-page="${p.id}"${p.appId ? ` data-app-id="${p.appId}"` : ''} data-root="${root}" data-title-ar="${esc(titleAr)}" data-title-en="${esc(titleEn)}" data-desc-ar="${esc(p.ar[1])}" data-desc-en="${esc(p.en[1])}"${p.dyn ? ' data-dyn="1"' : ''}>
-<main id="main" tabindex="-1">
-${prerender(p, root)}
+<body${initial ? ' class="has-initial-layout"' : ''} data-page="${p.id}"${p.appId ? ` data-app-id="${p.appId}"` : ''} data-root="${root}" data-title-ar="${esc(titleAr)}" data-title-en="${esc(titleEn)}" data-desc-ar="${esc(p.ar[1])}" data-desc-en="${esc(p.en[1])}"${p.dyn ? ' data-dyn="1"' : ''}>
+${initial ? initial.header + '\n' : ''}<main id="main" tabindex="-1">
+${initial ? initial.content + '\n' : ''}${initial ? (p.id === 'home' ? '<noscript><p class="wrap">فعّل JavaScript لعرض باقي الأقسام. / Enable JavaScript for the other sections.</p></noscript>' : '<noscript><p class="wrap">فعّل JavaScript لتحميل التطبيقات المنشورة. / Enable JavaScript to load the published apps.</p></noscript>') : prerender(p, root)}
 </main>
 ${p.qr ? `<script src="${root}assets/vendor/qrcode-generator.js"></script>\n` : ''}<script type="module" src="${root}assets/js/app.js"></script>
 </body>

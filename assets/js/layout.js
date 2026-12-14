@@ -30,10 +30,34 @@ export function logoMark() {
   return s;
 }
 
-export async function buildLayout(pageId) {
-  const site = await loadJSON('data/site.json');
+function navFor(pageId) {
   const active = parentOf[pageId] || pageId;
   const link = (n, cls) => h('a', { href: ROOT + n.path, class: cls, 'aria-current': n.id === active ? 'page' : null }, cls ? icon(n.icon) : null, bi(n.label));
+
+  return { active, link };
+}
+
+function headerMarkup(site, moreBtn, pop, langBtn, themeBtn, menuBtn, link) {
+  return h('header', { class: 'site-header' }, h('div', { class: 'wrap nav' },
+    h('a', { class: 'brand', href: ROOT }, logoMark(), h('span', { class: 'brand-name' }, site.brand)),
+    h('ul', { class: 'nav-links' }, NAV.map((n) => h('li', null, link(n))), h('li', { class: 'nav-more' }, moreBtn, pop)),
+    h('div', { class: 'nav-tools' }, h('div', { class: 'user-avatar-slot', hidden: true }), langBtn, themeBtn, menuBtn)));
+}
+
+export function initialHeader(site, pageId) {
+  const { active, link } = navFor(pageId);
+  const more = h('button', { type: 'button', disabled: true, 'aria-expanded': 'false', 'aria-haspopup': 'true', 'aria-current': MORE.some((n) => n.id === active) ? 'page' : null }, bi({ ar: 'المزيد', en: 'More' }), icon('i-chevron-down'));
+  const lang = h('button', { type: 'button', class: 'pill-btn', disabled: true, 'aria-label': 'Language' }, icon('i-languages'), h('span', { class: 'l-ar', text: 'EN' }), h('span', { class: 'l-en', lang: 'ar', text: 'عربي' }));
+  const theme = h('button', { type: 'button', class: 'icon-btn', disabled: true, 'aria-label': 'Theme' }, h('span', { class: 'ti' }, icon('i-sun')));
+  const menu = h('button', { type: 'button', class: 'icon-btn menu-btn', disabled: true, 'aria-label': 'Menu', 'aria-expanded': 'false' }, icon('i-menu'));
+  const header = headerMarkup(site, more, null, lang, theme, menu, link);
+  header.setAttribute('data-initial-header', '');
+  return header;
+}
+
+export async function buildLayout(pageId, initialBrand) {
+  const sitePromise = loadJSON('data/site.json');
+  const { active, link } = navFor(pageId);
 
   /* ---- header ---- */
   const moreBtn = h('button', { type: 'button', 'aria-expanded': 'false', 'aria-haspopup': 'true' }, bi({ ar: 'المزيد', en: 'More' }), icon('i-chevron-down'));
@@ -61,14 +85,24 @@ export async function buildLayout(pageId) {
   function closeDrawer() { drawer.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; }
   const closeBtn = h('button', { class: 'icon-btn', type: 'button', onclick: closeDrawer }, icon('i-x')); bindAttr(closeBtn, 'aria-label', { ar: 'إغلاق القائمة', en: 'Close menu' });
   drawer.append(h('div', { class: 'drawer-bg', onclick: closeDrawer }), h('nav', { class: 'drawer-panel', 'aria-label': 'Mobile' },
-    h('div', { class: 'drawer-top' }, h('span', { class: 'brand-name' }, site.brand), closeBtn),
+    h('div', { class: 'drawer-top' }, h('span', { class: 'brand-name' }, initialBrand || ''), closeBtn),
     h('div', { class: 'user-slot', hidden: true }),
     [...NAV, ...MORE].map((n) => link(n, 'd-link'))));
 
-  const header = h('header', { class: 'site-header' }, h('div', { class: 'wrap nav' },
-    h('a', { class: 'brand', href: ROOT }, logoMark(), h('span', { class: 'brand-name' }, site.brand)),
-    h('ul', { class: 'nav-links' }, NAV.map((n) => h('li', null, link(n))), h('li', { class: 'nav-more' }, moreBtn, pop)),
-    h('div', { class: 'nav-tools' }, h('div', { class: 'user-avatar-slot', hidden: true }), langBtn, themeBtn, menuBtn)));
+  const mountHeader = (site) => {
+    const header = headerMarkup(site, moreBtn, pop, langBtn, themeBtn, menuBtn, link);
+    const initial = document.querySelector('[data-initial-header]');
+    if (initial) initial.replaceWith(header); else document.body.prepend(header);
+    header.after(drawer);
+    return header;
+  };
+  const skip = h('a', { class: 'skip', href: '#main' }, bi({ ar: 'تخطي إلى المحتوى', en: 'Skip to content' }));
+  let header = initialBrand == null ? null : mountHeader({ brand: initialBrand });
+  if (header) header.before(skip);
+  const site = await sitePromise;
+  if (!header) { header = mountHeader(site); header.before(skip); }
+  header.querySelector('.brand-name').textContent = site.brand;
+  drawer.querySelector('.brand-name').textContent = site.brand;
 
   /* ---- footer ---- */
   const email = site.contact.email;
@@ -95,8 +129,6 @@ export async function buildLayout(pageId) {
   drawer.querySelector('.drawer-panel').append(installBtns[1]);
   footer.querySelector('.foot-bottom').append(installBtns[0]);
 
-  const skip = h('a', { class: 'skip', href: '#main' }, bi({ ar: 'تخطي إلى المحتوى', en: 'Skip to content' }));
-  document.body.prepend(skip, header, drawer);
   document.body.append(footer, toTop);
   return site;
 }

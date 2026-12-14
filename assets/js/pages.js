@@ -1,92 +1,5 @@
 import { h, icon, bi, tx, ROOT, U, clear, loadJSON, loadText, loadingBox, errorBox, emptyBox, externalLink, biDate, onLang, getLang, copyText, bindAttr, fmtDate } from './core.js';
-import { renderMarkdown, codeBlock, highlight } from './md.js';
-import { TOOLS, CATS } from './tools.js';
-import { appRow } from './store.js';
-
-const rv = (el) => { el.classList.add('rv'); return el; };
-const secHead = (eyebrow, title, sub, action) => h('div', { class: 'sec-head' }, h('div', null, h('span', { class: 'eyebrow' }, eyebrow), h('h2', { class: 'sec-title' }, bi(title)), sub ? h('p', { class: 'sec-sub' }, bi(sub)) : null), action || null);
-const allLink = (path, label = U.viewAll) => h('a', { class: 'btn btn-ghost btn-sm', href: ROOT + path }, bi(label), icon('i-arrow-right', 'flip-rtl'));
-export const pageHero = (title, sub, crumbs) => h('section', { class: 'page-hero' }, h('div', { class: 'wrap' }, crumbs ? h('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' }, crumbs) : null, h('h1', null, bi(title)), sub ? h('p', null, bi(sub)) : null));
-const crumb = (path, label) => [h('a', { href: ROOT }, bi({ ar: 'الرئيسية', en: 'Home' })), '/', path ? [h('a', { href: ROOT + path }, bi(label))] : null];
-const wrap = (...k) => h('div', { class: 'wrap' }, ...k);
-const section = (cls, ...k) => h('section', { class: 'section ' + cls }, wrap(...k));
-
-/* ---- project card ---- */
-function statusChip(P, key) { const s = P.statuses[key]; return h('span', { class: 'status ' + key }, icon(s.icon), bi(s)); }
-function projectCard(p, P) {
-  return h('a', { class: 'card hover', href: ROOT + 'projects/project/?id=' + encodeURIComponent(p.id) },
-    h('div', { class: 'card-top' }, h('span', { class: 'tile' }, icon(p.icon)), statusChip(P, p.status)),
-    h('h3', null, bi(p.name)), h('p', null, bi(p.short)),
-    h('div', { class: 'chips' }, p.tech.map((t) => h('span', { class: 'chip tech' }, t))),
-    h('div', { class: 'card-foot' }, h('span', null, bi(U.details)), icon('i-arrow-right', 'flip-rtl')));
-}
-function articleCard(a, A) {
-  return h('a', { class: 'card hover', href: ROOT + 'blog/article/?id=' + encodeURIComponent(a.id) },
-    h('div', { class: 'card-top' }, h('span', { class: 'chip' }, bi(A.categories[a.category] || a.category)), a.sample ? h('span', { class: 'sample-tag' }, bi({ ar: 'نموذج', en: 'Sample' })) : null),
-    h('h3', null, bi(a.title)), h('p', null, bi(a.excerpt)),
-    h('div', { class: 'meta' }, h('span', null, icon('i-calendar'), biDate(a.published))),
-    h('div', { class: 'card-foot' }, h('span', null, bi(U.readMore)), icon('i-arrow-right', 'flip-rtl')));
-}
-function toolCard(t) {
-  return h('a', { class: 'card hover', href: ROOT + 'tools/tool/?id=' + t.id }, h('div', { class: 'card-top' }, h('span', { class: 'tile soft' }, icon(t.icon)), h('span', { class: 'chip' }, bi(CATS[t.cat]))), h('h3', null, bi(t.title)), h('p', null, bi(t.desc)), h('div', { class: 'card-foot' }, h('span', null, bi(U.open)), icon('i-arrow-right', 'flip-rtl')));
-}
-function skillCard(s) {
-  return h('div', { class: 'card skill-card' }, h('span', { class: 'tile soft' }, icon(s.icon)), h('h3', { class: 'ltr' }, s.name), h('p', null, bi(s.desc)));
-}
-function contactCards(site, withEmail = true) {
-  const mail = { icon: 'i-mail', label: { ar: 'البريد الإلكتروني', en: 'Email' }, url: 'mailto:' + site.contact.email, text: site.contact.email, id: 'email' };
-  const items = [...(withEmail ? [mail] : []), ...site.links.map((l) => ({ ...l, text: l.url.replace(/^https?:\/\/(www\.)?/, '') }))];
-  return h('div', { class: 'grid c3' }, items.map((l) => rv(h('a', { class: 'contact-card', 'data-p': l.id, href: l.url, ...(l.id === 'email' ? {} : { target: '_blank', rel: 'noopener noreferrer' }) }, h('span', { class: 'tile' }, icon(l.icon)), h('span', null, h('b', null, bi(l.label)), h('small', null, l.text))))));
-}
-function ctaBand(site) {
-  return h('div', { class: 'cta-band rv' }, h('h2', null, bi({ ar: 'لنتحدث عن فكرتك أو مشروعك', en: "Let's talk about your idea or project" })), h('p', null, bi({ ar: 'راسلني عبر البريد أو أي من وسائل التواصل، وسأردّ عليك.', en: 'Email me or use any of the channels, and I will get back to you.' })),
-    h('div', { class: 'cta-row' }, h('a', { class: 'btn btn-primary', href: 'mailto:' + site.contact.email }, icon('i-mail'), bi({ ar: 'أرسل بريداً', en: 'Send an email' })), h('a', { class: 'btn btn-ghost', href: ROOT + 'contact/' }, bi({ ar: 'كل وسائل التواصل', en: 'All contact options' }), icon('i-arrow-right', 'flip-rtl'))));
-}
-function socialRow(site) {
-  const ul = h('ul', { class: 'social' }, site.links.map((l) => { const a = externalLink(l.url, icon(l.icon)); bindAttr(a, 'aria-label', l.label); bindAttr(a, 'title', l.label); return h('li', { 'data-p': l.id }, a); }));
-  const m = h('a', { href: 'mailto:' + site.contact.email }, icon('i-mail')); bindAttr(m, 'aria-label', { ar: 'البريد الإلكتروني', en: 'Email' }); ul.append(h('li', { 'data-p': 'email' }, m)); return ul;
-}
-const tk = (c, t) => h('span', { class: c }, t);
-
-/* ================= HOME ================= */
-export async function home(main, site) {
-  const [P, A, S] = await Promise.all([loadJSON('data/apps.json'), loadJSON('data/articles.json'), loadJSON('data/skills.json')]);
-  const term = h('div', { class: 'term' }, h('div', { class: 'term-bar' }, h('i'), h('i'), h('i'), h('span', null, 'Thabit.kt')),
-    h('pre', null, h('code', null,
-      tk('tk-k', 'object '), tk('tk-t', 'Thabit'), tk('tk-p', ' {\n'),
-      '  ', tk('tk-k', 'val '), 'role ', tk('tk-p', '= '), tk('tk-s', '"Android Developer"'), '\n',
-      '  ', tk('tk-k', 'val '), 'location ', tk('tk-p', '= '), tk('tk-s', '"Yemen"'), '\n',
-      '  ', tk('tk-k', 'val '), 'skills ', tk('tk-p', '= '), tk('tk-f', 'listOf'), tk('tk-p', '(\n'),
-      '    ', ...['Java', 'Python', 'JavaScript', 'HTML', 'CSS', 'XML'].flatMap((s, i, a) => [tk('tk-s', `"${s}"`), i < a.length - 1 ? tk('tk-p', ',') : '', (i % 3 === 2 && i < a.length - 1) ? '\n    ' : (i < a.length - 1 ? ' ' : '')]), '\n',
-      '  ', tk('tk-p', ')\n'), '  ', tk('tk-c', '// building, learning, shipping'), '\n', tk('tk-p', '}'), '\n', h('span', { class: 'caret' }))));
-  const hero = h('section', { class: 'hero' }, h('div', { class: 'hero-grid' }), h('div', { class: 'wrap hero-in' },
-    h('div', null,
-      h('span', { class: 'badge' }, h('span', { class: 'dot' }), bi({ ar: 'مطوّر برمجيات من اليمن', en: 'Software developer from Yemen' })),
-      h('h1', null, h('span', { class: 'l-ar grad-text', lang: 'ar' }, site.name.ar), h('span', { class: 'l-en grad-text', lang: 'en' }, site.name.en)),
-      h('div', { class: 'role' }, h('span', { class: 'sep' }), h('span', { class: 'ltr' }, 'Android Developer'), h('span', { class: 'l-ar', lang: 'ar' }, ' — مطوّر تطبيقات Android')),
-      h('p', { class: 'lead' }, bi(site.tagline)),
-      h('div', { class: 'cta-row' }, h('a', { class: 'btn btn-primary', href: ROOT + 'projects/' }, icon('i-layers'), bi({ ar: 'شاهد المشاريع', en: 'View projects' })), h('a', { class: 'btn btn-ghost', href: ROOT + 'contact/' }, icon('i-mail'), bi({ ar: 'تواصل معي', en: 'Get in touch' }))),
-      socialRow(site)),
-    h('div', { class: 'hero-art' }, term, h('span', { class: 'float-chip c1' }, icon('b-android'), 'Android'), h('span', { class: 'float-chip c2' }, icon('i-code-xml'), 'Java · XML'))));
-
-  const featured = P.apps.filter((p) => p.featured).sort((a, b) => (a.order || 0) - (b.order || 0)).slice(0, 3);
-  const HS = (site.homepage && site.homepage.sections) || {}; const AB = (site.profile && site.profile.about) || {};
-  const about = section('', h('div', { class: 'split' },
-    rv(h('div', { class: 'prose' }, h('span', { class: 'eyebrow' }, '01 / about'), h('h2', { class: 'sec-title' }, bi({ ar: 'من أنا', en: 'About me' })),
-      h('p', null, bi(AB.p1 || { ar: 'أنا ثابت الذعمري، مطوّر برمجيات من اليمن أهتم بتطوير تطبيقات Android والبرمجة والأدوات التقنية. درست تقنية المعلومات في جامعة تعز وتخرجت عام 2023.', en: 'I am Thabit Alzamari, a software developer from Yemen interested in Android apps, programming and technical tools. I studied Information Technology at Taiz University and graduated in 2023.' }) ),
-      h('p', null, bi(AB.p2 || { ar: 'أبني مشاريعي بلغات Java وPython وJavaScript، وأصمم الواجهات بـ XML وHTML وCSS.', en: 'I build my projects with Java, Python and JavaScript, and design interfaces with XML, HTML and CSS.' })),
-      h('a', { class: 'btn btn-ghost', href: ROOT + 'about/' }, bi({ ar: 'المزيد عني', en: 'More about me' }), icon('i-arrow-right', 'flip-rtl')))),
-    rv(h('div', { class: 'panel' }, h('ul', { class: 'facts' },
-      [[{ ar: 'المجال', en: 'Field' }, { ar: 'البرمجة وتطوير التطبيقات', en: 'Programming & app development' }, 'i-code-xml'], [{ ar: 'الموقع', en: 'Location' }, site.location, 'i-map-pin'], [{ ar: 'التعليم', en: 'Education' }, { ar: 'جامعة تعز، تقنية المعلومات (2023)', en: 'Taiz University, IT (2023)' }, 'i-graduation-cap'], [{ ar: 'اللغات', en: 'Languages' }, { ar: 'العربية، الإنجليزية (متوسط)', en: 'Arabic, English (intermediate)' }, 'i-languages']]
-        .map(([k, v, ic]) => h('li', null, icon(ic), h('span', { class: 'k' }, bi(k)), h('span', { class: 'v' }, bi(v)))))))));
-  const projects = section('alt', secHead('02 / projects', { ar: 'أبرز المشاريع', en: 'Featured projects' }, { ar: 'مشاريع أعمل عليها، وكل بطاقة تفتح صفحة تفاصيل.', en: 'Projects I work on. Each card opens a details page.' }, allLink('projects/')), featured.length ? h('div', { class: 'app-list' }, featured.map((p) => rv(appRow(p, P.categories)))) : emptyBox({ ar: 'لا توجد تطبيقات بعد', en: 'No apps yet' }, null, 'i-package'));
-  const skills = section('', secHead('03 / skills', { ar: 'المهارات التقنية', en: 'Technical skills' }, null, allLink('skills/')), h('div', { class: 'grid c3' }, S.skills.slice(0, 6).map((s) => rv(skillCard(s)))));
-  const arts = A.articles.slice().sort((a, b) => b.published.localeCompare(a.published)).slice(0, 3);
-  const articles = section('alt', secHead('04 / blog', { ar: 'أحدث المقالات', en: 'Latest articles' }, null, allLink('blog/')), arts.length ? h('div', { class: 'grid c3' }, arts.map((a) => rv(articleCard(a, A)))) : emptyBox({ ar: 'لا توجد مقالات بعد', en: 'No articles yet' }, { ar: 'ستظهر المقالات هنا عند نشرها.', en: 'Articles will appear here once published.' }, 'i-book-open'));
-  const tools = section('', secHead('05 / tools', { ar: 'أدوات المطوّر', en: 'Developer tools' }, { ar: `${TOOLS.length} أداة تعمل داخل متصفحك دون إرسال بياناتك لأي خادم.`, en: `${TOOLS.length} tools that run in your browser without sending your data to any server.` }, allLink('tools/')), h('div', { class: 'grid c3' }, ['json-formatter', 'password-generator', 'hash', 'qr', 'color', 'playground'].map((id) => rv(toolCard(TOOLS.find((t) => t.id === id))))));
-  const cta = section('', ctaBand(site));
-  main.append(hero, ...[[about, 'about'], [projects, 'apps'], [skills, 'skills'], [articles, 'articles'], [tools, 'tools']].filter(([, k]) => HS[k] !== false).map(([n]) => n), cta);
-}
+import { rv, secHead, pageHero, crumb, wrap, section, articleCard, skillCard, contactCards, ctaBand } from './page-parts.js';
 
 /* ================= ABOUT ================= */
 export async function about(main, site) {
@@ -104,9 +17,6 @@ export async function about(main, site) {
       [['b-android', { ar: 'تطبيقات Android', en: 'Android apps' }, { ar: 'بناء تطبيقات عملية بواجهات واضحة.', en: 'Building practical apps with clear interfaces.' }], ['i-wrench', { ar: 'الأدوات التقنية', en: 'Technical tools' }, { ar: 'أدوات صغيرة تسهّل عمل المطوّر.', en: 'Small tools that make a developer\'s work easier.' }], ['i-globe', { ar: 'تطوير الويب', en: 'Web development' }, { ar: 'صفحات سريعة وبسيطة بـ HTML وCSS وJavaScript.', en: 'Fast, simple pages with HTML, CSS and JavaScript.' }]].map(([ic, t, d]) => rv(h('div', { class: 'card' }, h('span', { class: 'tile soft' }, icon(ic)), h('h3', null, bi(t)), h('p', null, bi(d))))))),
     section('', ctaBand(site)));
 }
-
-/* PROJECTS (app store) lives in store.js */
-export { projects, project } from './store.js';
 
 /* ================= SKILLS ================= */
 export async function skills(main) {
@@ -135,11 +45,12 @@ async function articleMd(a, lg) {
   throw new Error('no article content');
 }
 export async function article(main) {
+  const markdown = import('./md.js');
   const holder = h('div', null, loadingBox()); main.append(holder); const id = new URLSearchParams(location.search).get('id'); const A = await loadJSON('data/articles.json'); const a = A.articles.find((x) => x.id === id);
   if (!a) { clear(holder).append(section('', emptyBox({ ar: 'المقال غير موجود', en: 'Article not found' }, null, 'i-search'), h('a', { class: 'btn btn-primary', href: ROOT + 'blog/' }, bi({ ar: 'كل المقالات', en: 'All articles' })))); return; }
   const bodyHolder = h('div'); const tocHolder = h('div'); const rel = A.articles.filter((x) => x.id !== a.id && (x.category === a.category || x.tags.some((t) => a.tags.includes(t)))).slice(0, 2); const readEl = h('span');
   async function paint() { const lg = getLang(); document.title = tx(a.title) + ' | THABIT ALZAMARI'; clear(bodyHolder).append(loadingBox());
-    try { const md = await articleMd(a, lg); const r = renderMarkdown(md); clear(bodyHolder).append(r.node); clear(tocHolder);
+    try { const md = await articleMd(a, lg); const { renderMarkdown } = await markdown; const r = renderMarkdown(md); clear(bodyHolder).append(r.node); clear(tocHolder);
       if (r.headings.length > 1) tocHolder.append(h('nav', { class: 'toc', 'aria-label': 'Table of contents' }, h('h2', null, bi({ ar: 'المحتويات', en: 'Contents' })), h('ol', null, r.headings.map((x) => h('li', null, h('a', { href: '#' + x.id }, x.text))))));
       const mins = Math.max(1, Math.round(r.words / 200)); clear(readEl).append(icon('i-clock'), lg === 'ar' ? `${mins} دقيقة قراءة` : `${mins} min read`); } catch (e) { clear(bodyHolder).append(errorBox()); } }
   const url = location.href;
@@ -150,23 +61,6 @@ export async function article(main) {
     h('div', { class: 'chips' }, a.tags.map((t) => h('span', { class: 'chip' }, '#' + t))))),
     wrap(h('div', { class: 'article-wrap' }, h('article', null, bodyHolder, share, rel.length ? h('div', null, h('h2', { class: 'sec-title' }, bi({ ar: 'مقالات ذات صلة', en: 'Related articles' })), h('br'), h('div', { class: 'grid c2' }, rel.map((x) => articleCard(x, A)))) : null), tocHolder)));
   await paint(); onLang(paint);
-}
-
-/* ================= TOOLS ================= */
-export async function tools(main) {
-  main.append(pageHero({ ar: 'أدوات المطوّر', en: 'Developer tools' }, { ar: `${TOOLS.length} أداة حقيقية تعمل داخل المتصفح. لا تُرسل مدخلاتك لأي خادم ولا تُخزَّن.`, en: `${TOOLS.length} real tools that run in your browser. Your input is never sent to a server or stored.` }, crumb('tools/', { ar: 'الأدوات', en: 'Tools' })));
-  const st = { q: '', cat: 'all' }; const q = h('input', { class: 'field', type: 'search', autocomplete: 'off' }); bindAttr(q, 'placeholder', { ar: 'ابحث عن أداة…', en: 'Find a tool…' }); bindAttr(q, 'aria-label', { ar: 'بحث', en: 'Search' }); const grid = h('div', { class: 'grid c3' }); const count = h('span', { class: 'result-count', 'aria-live': 'polite' });
-  const opts = [['all', { ar: 'الكل', en: 'All' }], ...Object.entries(CATS)]; const box = h('div', { class: 'seg', role: 'group' }); const btns = opts.map(([v, lab]) => h('button', { type: 'button', 'aria-pressed': String(v === 'all'), onclick: () => { st.cat = v; btns.forEach((b, i) => b.setAttribute('aria-pressed', String(opts[i][0] === v))); render(); } }, bi(lab))); box.append(...btns);
-  q.addEventListener('input', () => { st.q = q.value.trim().toLowerCase(); render(); });
-  function render() { const l = TOOLS.filter((t) => (st.cat === 'all' || t.cat === st.cat) && (!st.q || [t.title.ar, t.title.en, t.desc.ar, t.desc.en, t.id].join(' ').toLowerCase().includes(st.q))); clear(grid); if (!l.length) grid.append(emptyBox(U.noResults, U.noResultsHint, 'i-search')); else l.forEach((t) => grid.append(toolCard(t))); clear(count).append(bi({ ar: `${l.length} أداة`, en: `${l.length} tool(s)` })); }
-  main.append(section('', h('div', { class: 'toolbar' }, h('div', { class: 'search' }, icon('i-search'), q), count), h('div', { class: 'toolbar' }, box), grid)); render();
-}
-export async function tool(main) {
-  const id = new URLSearchParams(location.search).get('id'); const t = TOOLS.find((x) => x.id === id);
-  if (!t) { main.append(section('', emptyBox({ ar: 'الأداة غير موجودة', en: 'Tool not found' }, null, 'i-search'), h('a', { class: 'btn btn-primary', href: ROOT + 'tools/' }, bi({ ar: 'كل الأدوات', en: 'All tools' })))); return; }
-  document.title = t.title.en + ' | THABIT ALZAMARI'; const others = TOOLS.filter((x) => x.id !== t.id && x.cat === t.cat).slice(0, 3);
-  let ui; try { ui = t.build(); } catch (e) { console.error(e); ui = errorBox(); }
-  main.append(pageHero(t.title, t.desc, crumb('tools/', { ar: 'الأدوات', en: 'Tools' }).concat(['/', h('span', null, bi(t.title))])), section('', h('div', { class: 'panel' }, ui), h('p', null, h('a', { class: 'btn btn-ghost', href: ROOT + 'tools/' }, icon('i-arrow-left', 'flip-rtl'), bi({ ar: 'كل الأدوات', en: 'All tools' }))), others.length ? h('div', null, h('h2', { class: 'sec-title' }, bi({ ar: 'أدوات أخرى', en: 'More tools' })), h('br'), h('div', { class: 'grid c3' }, others.map(toolCard))) : null));
 }
 
 /* ================= RESUME ================= */
@@ -204,7 +98,7 @@ export async function changelog(main) {
   main.append(pageHero({ ar: 'سجل التحديثات', en: 'Changelog' }, { ar: 'تحديثات الموقع والإصدارات.', en: 'Site updates and releases.' }, crumb('changelog/', { ar: 'التحديثات', en: 'Changelog' })), section('', h('div', { class: 'timeline' }, items)));
 }
 export async function snippets(main) {
-  const D = await loadJSON('data/snippets.json'); main.append(pageHero({ ar: 'مقتطفات برمجية', en: 'Code snippets' }, { ar: 'مقتطفات مرجعية قصيرة قابلة للنسخ.', en: 'Short, copyable reference snippets.' }, crumb('snippets/', { ar: 'المقتطفات', en: 'Snippets' })));
+  const [{ codeBlock }, D] = await Promise.all([import('./md.js'), loadJSON('data/snippets.json')]); main.append(pageHero({ ar: 'مقتطفات برمجية', en: 'Code snippets' }, { ar: 'مقتطفات مرجعية قصيرة قابلة للنسخ.', en: 'Short, copyable reference snippets.' }, crumb('snippets/', { ar: 'المقتطفات', en: 'Snippets' })));
   const st = { q: '', lang: 'all' }; const q = h('input', { class: 'field', type: 'search', autocomplete: 'off' }); bindAttr(q, 'placeholder', { ar: 'ابحث في المقتطفات…', en: 'Search snippets…' }); bindAttr(q, 'aria-label', { ar: 'بحث', en: 'Search' }); const grid = h('div', { class: 'grid c2' });
   const langs = [...new Set(D.snippets.map((s) => s.lang))]; const box = h('div', { class: 'seg', role: 'group' }); const opts = [['all', 'All'], ...langs.map((l) => [l, l])]; const btns = opts.map(([v, lab]) => h('button', { type: 'button', class: 'mono', 'aria-pressed': String(v === 'all'), onclick: () => { st.lang = v; btns.forEach((b, i) => b.setAttribute('aria-pressed', String(opts[i][0] === v))); render(); } }, lab)); box.append(...btns);
   q.addEventListener('input', () => { st.q = q.value.trim().toLowerCase(); render(); });

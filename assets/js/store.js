@@ -1,7 +1,6 @@
 /* App store pages (Google Play style): list at /projects/, details at /projects/project/?id=ID.
    All text is rendered with textContent (no innerHTML). Data comes from Realtime Database via db.js. */
 import { h, icon, bi, tx, ROOT, U, clear, loadJSON, loadingBox, emptyBox, externalLink, biDate, onLang, getLang, copyText, bindAttr, toast, safeUrl } from './core.js';
-import { pageHero } from './pages.js';
 import * as DB from './db.js';
 import * as Auth from './auth-ui.js';
 
@@ -65,7 +64,10 @@ async function fillRating(row, a) {
 }
 
 export async function projects(main) {
-  const holder = h('div', null, loadingBox()); main.append(h('section', { class: 'section section-flush' }, h('div', { class: 'wrap' }, h('h1', { class: 'sr-only' }, bi({ ar: 'المشاريع', en: 'Projects' })), holder)));
+  const initial = main.querySelector('[data-initial-content]');
+  const holder = h('div', null, loadingBox());
+  const shell = h('section', { class: 'section section-flush' }, h('div', { class: 'wrap' }, h('h1', { class: 'sr-only' }, bi({ ar: 'المشاريع', en: 'Projects' })), holder));
+  if (initial) main.replaceChildren(shell); else main.append(shell);
   let D; try { D = await loadJSON('data/apps.json'); } catch (e) { clear(holder).append(h('div', { class: 'err-box', role: 'alert' }, bi(U.loadError))); return; }
   const apps = D.apps || []; const cats = D.categories || {};
   const st = { q: '', cat: 'all', stage: 'all', sort: 'order', shown: 10 };
